@@ -25,20 +25,25 @@ import {
   skillGroups,
   nowPlaying,
 } from '@/data/content';
-import img1 from '@/assets/image/gallery/1.webp';
-import img2 from '@/assets/image/gallery/2.webp';
-import img3 from '@/assets/image/gallery/3.webp';
-import img4 from '@/assets/image/gallery/4.webp';
-import img5 from '@/assets/image/gallery/5.webp';
+import { GALLERY_IMAGES } from '@/lib/gallery';
 import type { FileNode, Platform } from './types';
 
-const GALLERY = [
-  { src: img1, name: 'alps-vista' },
-  { src: img2, name: 'tokyo-spectrum' },
-  { src: img3, name: 'reykjavik-horizon' },
-  { src: img4, name: 'seoul-neon' },
-  { src: img5, name: 'banff-peak' },
-];
+// Optional friendly names for the original gallery files; any newly added
+// image in `src/assets/image/gallery/` falls back to its own filename.
+const GALLERY_NAMES: Record<string, string> = {
+  '1': 'alps-vista',
+  '2': 'tokyo-spectrum',
+  '3': 'reykjavik-horizon',
+  '4': 'seoul-neon',
+  '5': 'banff-peak',
+};
+
+const GALLERY = GALLERY_IMAGES.map((img) => ({
+  src: img.src,
+  filename: GALLERY_NAMES[img.name]
+    ? `${GALLERY_NAMES[img.name]}.${img.filename.split('.').pop() ?? 'webp'}`
+    : img.filename,
+}));
 
 /* ------------------------------------------------------------------ helpers */
 
@@ -421,7 +426,7 @@ function buildTree(platform: Platform) {
     b.folder(
       pictures,
       'Gallery',
-      GALLERY.map((g) => b.image(gallery, `${g.name}.webp`, g.src)),
+      GALLERY.map((g) => b.image(gallery, g.filename, g.src)),
     ),
     b.folder(pictures, 'Screenshots', [
       b.image(screenshots, 'Screenshot 2026-07-14 at 02.11.38.png', img2),

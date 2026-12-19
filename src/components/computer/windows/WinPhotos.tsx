@@ -17,11 +17,7 @@ import {
   Filter,
 } from 'lucide-react';
 
-import img1 from '@/assets/image/gallery/1.webp';
-import img2 from '@/assets/image/gallery/2.webp';
-import img3 from '@/assets/image/gallery/3.webp';
-import img4 from '@/assets/image/gallery/4.webp';
-import img5 from '@/assets/image/gallery/5.webp';
+import { GALLERY_IMAGES } from '@/lib/gallery';
 
 type PhotoItem = {
   id: string;
@@ -32,13 +28,24 @@ type PhotoItem = {
   favorite?: boolean;
 };
 
-const PHOTOS: PhotoItem[] = [
-  { id: '1', title: 'Mountain Vista.png', src: img1, date: '7/28/2026', location: 'Alps, Switzerland', favorite: true },
-  { id: '2', title: 'Urban Spectrum.png', src: img2, date: '7/20/2026', location: 'Tokyo, Japan', favorite: false },
-  { id: '3', title: 'Golden Horizon.png', src: img3, date: '6/14/2026', location: 'Reykjavik, Iceland', favorite: true },
-  { id: '4', title: 'Nocturnal Neon.png', src: img4, date: '5/2/2026', location: 'Seoul, Korea', favorite: false },
-  { id: '5', title: 'Solitary Peak.png', src: img5, date: '4/19/2026', location: 'Banff, Canada', favorite: true },
-];
+const PHOTO_META: Record<string, Omit<PhotoItem, 'id' | 'src'>> = {
+  '1': { title: 'Mountain Vista.png', date: '7/28/2026', location: 'Alps, Switzerland', favorite: true },
+  '2': { title: 'Urban Spectrum.png', date: '7/20/2026', location: 'Tokyo, Japan', favorite: false },
+  '3': { title: 'Golden Horizon.png', date: '6/14/2026', location: 'Reykjavik, Iceland', favorite: true },
+  '4': { title: 'Nocturnal Neon.png', date: '5/2/2026', location: 'Seoul, Korea', favorite: false },
+  '5': { title: 'Solitary Peak.png', date: '4/19/2026', location: 'Banff, Canada', favorite: true },
+};
+
+const PHOTOS: PhotoItem[] = GALLERY_IMAGES.map((img) => ({
+  id: img.id,
+  src: img.src,
+  ...(PHOTO_META[img.name] ?? {
+    title: img.filename,
+    date: '2026',
+    location: 'Gallery',
+    favorite: false,
+  }),
+}));
 
 export default function WinPhotos() {
   const [selectedNav, setSelectedNav] = useState<'all' | 'favorites' | 'folders'>('all');

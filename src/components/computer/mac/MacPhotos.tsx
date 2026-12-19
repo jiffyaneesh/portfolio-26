@@ -16,11 +16,7 @@ import {
   Filter
 } from 'lucide-react';
 
-import img1 from '@/assets/image/gallery/1.webp';
-import img2 from '@/assets/image/gallery/2.webp';
-import img3 from '@/assets/image/gallery/3.webp';
-import img4 from '@/assets/image/gallery/4.webp';
-import img5 from '@/assets/image/gallery/5.webp';
+import { GALLERY_IMAGES } from '@/lib/gallery';
 
 type PhotoItem = {
   id: string;
@@ -32,13 +28,24 @@ type PhotoItem = {
   favorite?: boolean;
 };
 
-const PHOTOS: PhotoItem[] = [
-  { id: '1', title: 'Mountain Vista', src: img1, date: 'Jul 28, 2026', location: 'Alps, Switzerland', favorite: true },
-  { id: '2', title: 'Urban Spectrum', src: img2, date: 'Jul 20, 2026', location: 'Tokyo, Japan', favorite: false },
-  { id: '3', title: 'Golden Horizon', src: img3, date: 'Jun 14, 2026', location: 'Reykjavik, Iceland', favorite: true },
-  { id: '4', title: 'Nocturnal Neon', src: img4, date: 'May 02, 2026', location: 'Seoul, Korea', favorite: false },
-  { id: '5', title: 'Solitary Peak', src: img5, date: 'Apr 19, 2026', location: 'Banff, Canada', favorite: true },
-];
+const PHOTO_META: Record<string, Omit<PhotoItem, 'id' | 'src'>> = {
+  '1': { title: 'Mountain Vista', date: 'Jul 28, 2026', location: 'Alps, Switzerland', favorite: true },
+  '2': { title: 'Urban Spectrum', date: 'Jul 20, 2026', location: 'Tokyo, Japan', favorite: false },
+  '3': { title: 'Golden Horizon', date: 'Jun 14, 2026', location: 'Reykjavik, Iceland', favorite: true },
+  '4': { title: 'Nocturnal Neon', date: 'May 02, 2026', location: 'Seoul, Korea', favorite: false },
+  '5': { title: 'Solitary Peak', date: 'Apr 19, 2026', location: 'Banff, Canada', favorite: true },
+};
+
+const PHOTOS: PhotoItem[] = GALLERY_IMAGES.map((img) => ({
+  id: img.id,
+  src: img.src,
+  ...(PHOTO_META[img.name] ?? {
+    title: `Photo ${img.name}`,
+    date: '2026',
+    location: 'Gallery',
+    favorite: false,
+  }),
+}));
 
 export default function Photos() {
   const [selectedCategory, setSelectedCategory] = useState<'library' | 'iphone' | 'favorites'>('library');

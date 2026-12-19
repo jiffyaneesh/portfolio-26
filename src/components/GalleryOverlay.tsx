@@ -1,18 +1,12 @@
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
-import img1 from '../assets/image/gallery/1.webp';
-import img2 from '../assets/image/gallery/2.webp';
-import img3 from '../assets/image/gallery/3.webp';
-import img4 from '../assets/image/gallery/4.webp';
-import img5 from '../assets/image/gallery/5.webp';
+import { GALLERY_SRCS as IMAGES } from '@/lib/gallery';
 
 interface GalleryOverlayProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const IMAGES = [img1, img2, img3, img4, img5];
 
 const GalleryOverlay = ({ isOpen, onClose }: GalleryOverlayProps) => {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -196,20 +190,24 @@ const GalleryOverlay = ({ isOpen, onClose }: GalleryOverlayProps) => {
           }}
         >
           {IMAGES.map((img, idx) => {
-            // Compute wrapped loop offsets (-2, -1, 0, 1, 2)
+            // Compute wrapped loop offset in [-floor(len/2), ceil(len/2)]
+            // so any number of gallery images (not just 5) wraps cleanly.
+            const len = IMAGES.length;
+            const half = Math.floor(len / 2);
             let diff = idx - activeIndex;
-            if (diff < -2) diff += IMAGES.length;
-            if (diff > 2) diff -= IMAGES.length;
+            if (diff < -half) diff += len;
+            if (diff > half) diff -= len;
 
             const xOffset = isMobile ? 120 : 280;
             const zOffset = isMobile ? -100 : -180;
             const rotateAngle = isMobile ? 38 : 35;
 
-            // Generate transforms to curve other images around a cylinder
-            let transformStr = '';
-            let opacityVal = 1;
-            let zIndexVal = 10;
-            let filterVal = 'none';
+            // Generate transforms to curve other images around a cylinder.
+            // Cards more than 2 steps away sit hidden behind the cylinder.
+            let transformStr = `translate3d(0, 0, ${zOffset * 3}px) scale(0.5)`;
+            let opacityVal = 0;
+            let zIndexVal = 0;
+            let filterVal = 'brightness(0.25) blur(2px)';
 
             if (diff === 0) {
               transformStr = 'translate3d(0, 0, 80px) rotateY(0deg) scale(1)';
