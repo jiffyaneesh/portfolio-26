@@ -137,7 +137,11 @@ const App = () => {
   // Render terminal interface directly if pathname is /cli
   const renderView = () => {
     if (route === '/cli') {
-      return <Terminal onNavigate={navigateTo} />;
+      return (
+        <div className="always-dark">
+          <Terminal onNavigate={navigateTo} />
+        </div>
+      );
     }
 
     if (route === '/computer') {
@@ -146,26 +150,18 @@ const App = () => {
          here would only flash if the chunk outlives the animation. */
       return (
         <Suspense fallback={<div className="fixed inset-0 bg-[#04162a]" />}>
-          <Computer onNavigate={navigateTo} />
+          <div className="always-dark">
+            <Computer onNavigate={navigateTo} />
+          </div>
         </Suspense>
       );
     }
 
     return (
       <div id="top" className="relative min-h-screen overflow-x-hidden">
-        {/* Ambient glow — restrained accent bloom near the top (follows theme) */}
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-x-0 top-0 z-[2] h-[420px] opacity-60"
-          style={{
-            background:
-              'radial-gradient(60% 100% at 50% 0%, rgb(var(--primary) / 0.10), transparent 70%)',
-          }}
-        />
-
         <Header />
 
-        {/* Circular-reveal theme switcher (fixed top-right) */}
+        {/* Theme switcher (fixed top-right) and page backdrop */}
         <ThemePicker />
 
         <main className="relative z-10 mx-auto w-[90%] max-w-5xl pb-4 pt-24 md:w-[60%]">

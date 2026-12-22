@@ -1,13 +1,9 @@
 import type { Config } from 'tailwindcss';
 
 /**
- * "Stdout" design system — a dark, editorial theme.
- * Deep navy-black canvas with a single luminous mint-green accent.
- * Two typefaces: Manrope (structural / headings / labels) and
- * Noto Serif (long-form reading / quotes).
- *
- * Colours are declared as raw hex here (not CSS vars) so utilities read
- * directly from DESIGN.md tokens.
+ * "Stdout" design system.
+ * Headings and labels in Manrope, long-form reading in Noto Serif. Persona
+ * themes swap the headline face through `--font-headline`.
  */
 export default {
   darkMode: ['class'],
@@ -16,52 +12,42 @@ export default {
     extend: {
       fontFamily: {
         // Structural chrome: titles, headings, brand, labels
-        headline: ['Manrope', 'sans-serif'],
+        headline: ['var(--font-headline)', 'Manrope', 'sans-serif'],
         label: ['Manrope', 'sans-serif'],
         sans: ['Manrope', 'sans-serif'],
         // The writing: body copy, quotes, descriptions
         body: ['"Noto Serif"', 'serif'],
         serif: ['"Noto Serif"', 'serif'],
       },
+      // Every colour is an "R G B" channel variable set per theme in index.css.
       colors: {
-        // Accent — mint / teal green
-        // Accent — driven by the runtime `--primary` channel var so the theme
-        // picker can swap it live. `<alpha-value>` keeps `primary/NN` opacity
-        // utilities working. Default channels = mint #55ddad (see index.css).
-        primary: {
-          DEFAULT: 'rgb(var(--primary) / <alpha-value>)',
-          fixed: '#75fac8',
-          container: '#2ebf91',
-        },
-        'on-primary': '#003827',
-        secondary: {
-          DEFAULT: '#a0d1ba',
-          container: '#204f3d',
-        },
-        'on-secondary-container': '#8fbfa9',
+        background: 'rgb(var(--bg) / <alpha-value>)',
+        primary: 'rgb(var(--primary) / <alpha-value>)',
+        'on-primary': 'rgb(var(--on-primary) / <alpha-value>)',
 
-        // Surfaces — dark navy ramp, lowest -> highest
-        'surface-container-lowest': '#090e1b',
-        background: '#0e1320',
-        surface: '#0e1320',
-        'surface-dim': '#0e1320',
-        'surface-container-low': '#161b29',
-        'surface-container': '#1a1f2d',
-        'surface-container-high': '#252a38',
-        'surface-container-highest': '#2f3443',
-        'surface-variant': '#2f3443',
-        'surface-bright': '#343948',
+        // Surfaces, from the page outwards
+        'surface-container-low': 'rgb(var(--surface-low) / <alpha-value>)',
+        'surface-container': 'rgb(var(--surface) / <alpha-value>)',
+        'surface-container-high': 'rgb(var(--surface-high) / <alpha-value>)',
+        'surface-container-highest': 'rgb(var(--surface-highest) / <alpha-value>)',
 
-        // Text & lines
-        'on-background': '#dee2f5',
-        'on-surface': '#dee2f5',
-        'on-surface-variant': '#bbcac1',
-        outline: '#86948c',
-        'outline-variant': '#3d4a43',
+        // Text and lines
+        'on-background': 'rgb(var(--on-surface) / <alpha-value>)',
+        'on-surface': 'rgb(var(--on-surface) / <alpha-value>)',
+        'on-surface-variant': 'rgb(var(--on-surface-variant) / <alpha-value>)',
+        outline: 'rgb(var(--outline) / <alpha-value>)',
+        'outline-variant': 'rgb(var(--outline-variant) / <alpha-value>)',
+
+        // Diff stats
+        added: 'rgb(var(--added) / <alpha-value>)',
+        removed: 'rgb(var(--removed) / <alpha-value>)',
       },
       borderRadius: {
         // Upgraded from sharp 0.25rem to generous 1rem for a smoother, curvier feel.
         soft: '1rem',
+        // Card and button shape belong to the theme (see themes.css).
+        card: 'var(--radius-card)',
+        btn: 'var(--radius-btn)',
         curvy: '1.5rem',
       },
       transitionTimingFunction: {

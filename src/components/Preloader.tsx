@@ -104,8 +104,8 @@ const Preloader = ({ mode = 'boot', onMidpoint, onComplete }: PreloaderProps) =>
           <div
             key={i}
             style={{
-              backgroundColor: '#40a07e', // dulled green background
-              border: '1px solid rgba(255, 255, 255, 0.18)', // lighter grid lines
+              backgroundColor: 'rgb(var(--primary))',
+              border: '1px solid rgb(var(--on-primary) / 0.12)',
               opacity:    isCovered ? 1 : 0,
               transition: `opacity ${TILE_DUR}ms ease ${delay}ms`,
               willChange: 'opacity',
@@ -137,12 +137,12 @@ const Preloader = ({ mode = 'boot', onMidpoint, onComplete }: PreloaderProps) =>
             fontFamily: 'Manrope, sans-serif',
             fontSize: 'clamp(2rem, 5vw, 2.75rem)',
             fontWeight: 900,
-            color: '#0e1320', // dark text contrasting with green bg
+            color: 'rgb(var(--on-primary))',
             letterSpacing: '-0.025em',
             margin: 0,
             lineHeight: 1,
           }}>
-            Aneesh<span style={{ color: '#ffffff' }}>.</span>
+            Aneesh
           </h1>
 
           <p style={{
@@ -151,7 +151,7 @@ const Preloader = ({ mode = 'boot', onMidpoint, onComplete }: PreloaderProps) =>
             fontWeight: 700,
             letterSpacing: '0.28em',
             textTransform: 'uppercase',
-            color: 'rgba(14, 19, 32, 0.75)', // dark muted text contrasting with green bg
+            color: 'rgb(var(--on-primary) / 0.8)',
             margin: 0,
           }}>
             portfolio

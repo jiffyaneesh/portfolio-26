@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Noto+Serif:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Lilita+One&family=Manrope:wght@400;500;600;700;800;900&family=Saira:ital,wght@0,600;0,700;1,600;1,700&family=Noto+Serif:ital,wght@0,400;0,500;1,400;1,500&display=swap');
+@import './themes.css';
 
 @font-face {
   font-family: 'SF Pro';
@@ -21,17 +22,98 @@
 @tailwind utilities;
 
 /*
- * Dark by default; there is no light mode.
- * Default theme: Mono (near-black + soft white).
+ * Colour tokens, one block per theme, as "R G B" channels so Tailwind's
+ * opacity modifiers work. Dark is the default. `.always-dark` pins full-screen
+ * views that are drawn for a dark page (terminal, virtual desktop) when a
+ * bright theme is active, and `.dark-hour` does the same for that takeover.
  */
 @layer base {
-  :root {
+  :root,
+  :root.dark-hour,
+  [data-theme='light'] .always-dark,
+  [data-theme='p4g'] .always-dark {
     color-scheme: dark;
-    /* Runtime theme channels (space-separated RGB). The picker overwrites both
-       at the end of a reveal sweep so accent + surface swap as a matched pair.
-       Consumed by Tailwind's `primary` and by any `rgb(var(--x) / a)` usage. */
-    --primary: 240 240 240;  /* accent — default soft white #f0f0f0 */
-    --bg: 17 17 17;          /* surface — default near-black #111111 */
+    --bg: 14 19 32;
+    --surface-low: 22 27 41;
+    --surface: 26 31 45;
+    --surface-high: 37 42 56;
+    --surface-highest: 47 52 67;
+    --on-surface: 222 226 245;
+    --on-surface-variant: 187 202 193;
+    --outline: 134 148 140;
+    --outline-variant: 61 74 67;
+    --primary: 85 221 173;
+    --on-primary: 0 40 27;
+    --added: 52 211 153;
+    --removed: 251 113 133;
+  }
+
+  [data-theme='light'] {
+    color-scheme: light;
+    --bg: 247 248 250;
+    --surface-low: 255 255 255;
+    --surface: 238 241 245;
+    --surface-high: 229 233 239;
+    --surface-highest: 255 255 255;
+    --on-surface: 22 27 38;
+    --on-surface-variant: 66 74 90;
+    --outline: 96 105 122;
+    --outline-variant: 208 213 222;
+    --primary: 0 112 82;
+    --on-primary: 255 255 255;
+    --added: 4 120 87;
+    --removed: 190 18 60;
+  }
+
+  [data-theme='p3r'] {
+    color-scheme: dark;
+    --bg: 5 14 38;
+    --surface-low: 10 30 74;
+    --surface: 14 40 96;
+    --surface-high: 20 54 122;
+    --surface-highest: 24 62 138;
+    --on-surface: 234 246 255;
+    --on-surface-variant: 182 212 242;
+    --outline: 132 174 220;
+    --outline-variant: 52 96 160;
+    --primary: 92 214 255;
+    --on-primary: 2 20 52;
+    --added: 110 231 183;
+    --removed: 253 164 175;
+  }
+
+  [data-theme='p4g'] {
+    color-scheme: light;
+    --bg: 255 217 26;
+    --surface-low: 255 244 176;
+    --surface: 255 232 112;
+    --surface-high: 255 238 140;
+    --surface-highest: 255 250 220;
+    --on-surface: 28 20 0;
+    --on-surface-variant: 62 45 0;
+    --outline: 88 66 0;
+    --outline-variant: 120 92 0;
+    --primary: 160 40 0;
+    --on-primary: 255 246 200;
+    --added: 0 96 48;
+    --removed: 170 16 30;
+  }
+
+  [data-theme='p5r'] {
+    color-scheme: dark;
+    --bg: 10 10 10;
+    --surface-low: 22 20 20;
+    --surface: 34 30 30;
+    --surface-high: 48 42 42;
+    --surface-highest: 64 56 56;
+    --on-surface: 255 255 255;
+    --on-surface-variant: 222 214 214;
+    --outline: 176 166 166;
+    --outline-variant: 96 84 84;
+    --primary: 255 60 76;
+    --on-primary: 10 10 10;
+    --added: 110 231 183;
+    --removed: 255 150 160;
   }
 
   html {
@@ -46,7 +128,6 @@
   /* Selection glows with the live theme accent */
   ::selection {
     background: rgb(var(--primary) / 0.28);
-    color: #090e1b;
   }
 
   /* Thin, muted scrollbar to keep the nocturnal calm */
@@ -54,18 +135,61 @@
     width: 10px;
   }
   ::-webkit-scrollbar-track {
-    background: #0e1320;
+    background: rgb(var(--bg));
   }
   ::-webkit-scrollbar-thumb {
-    background: #252a38;
+    background: rgb(var(--outline-variant));
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2f3443;
+    background: rgb(var(--outline));
   }
 }
 
 @layer components {
+  /* Vertical rhythm: every homepage section starts with this and nothing else */
+  .section {
+    @apply mt-24 scroll-mt-24 sm:mt-28;
+  }
+
+  /* Card / panel. Themes restyle it in themes.css, so keep borders, radius and
+     background out of the components that use it. */
+  .surface {
+    @apply rounded-card border border-outline-variant/60 bg-surface-container-low;
+  }
+
+  /* Primary button */
+  .btn {
+    @apply inline-flex h-12 items-center justify-center gap-2 rounded-btn bg-primary px-6 font-headline text-[15px] font-semibold text-on-primary transition-colors duration-200 hover:bg-primary/85;
+  }
+  .btn:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -6px; /* inside, so clipped button shapes still show it */
+  }
+
+  .nav-link {
+    @apply rounded-sm font-label text-sm font-medium text-on-surface-variant hover:text-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  /* Text link with a quiet underline */
+  .text-link {
+    @apply inline-flex items-center gap-1 rounded-sm font-label text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  /* Title of a stats card, linking to the profile it summarises */
+  .card-link {
+    @apply inline-flex items-center gap-1 rounded-sm font-headline text-base font-semibold text-on-surface hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary;
+  }
+
+  /* Section heading. The rule after the text is invisible until a theme styles it. */
+  .section-title {
+    @apply mb-8 flex items-center gap-5 font-headline text-3xl font-bold tracking-tight text-on-surface sm:text-4xl;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+  }
+
   /* Tiny uppercase, wide-tracked label — the house style for non-prose UI text */
   .eyebrow {
     @apply font-label text-[11px] font-bold uppercase tracking-label text-primary;

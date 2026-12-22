@@ -40,21 +40,8 @@ export default function DevMode({ onClose }: Props) {
   const peak = useRef(60);
   peak.current = Math.max(peak.current, fps);
 
-  /** Apply the hidden "matrix" theme (green-on-black) as the unlock reward. */
-  const unlockSecret = () => {
-    // Reuse the shared palette; fall back to a synthesised green if absent.
-    const secret =
-      findTheme('lime') ??
-      findTheme('forest') ?? {
-        id: 'matrix',
-        label: 'Matrix',
-        bg: '#000000',
-        bgRgb: '0 0 0',
-        accent: '#00ff66',
-        accentRgb: '0 255 102',
-      };
-    applyTheme(secret);
-  };
+  /** The unlock reward: a shortcut to the loudest theme. */
+  const unlockSecret = () => applyTheme(findTheme('p5r')!);
 
   return (
     <div
@@ -88,7 +75,7 @@ export default function DevMode({ onClose }: Props) {
         onClick={unlockSecret}
         className="mt-3 w-full rounded border border-primary/40 py-1 text-[10px] font-bold uppercase tracking-label text-primary transition-colors hover:bg-primary/10"
       >
-        unlock secret theme
+        steal the theme
       </button>
 
       <p className="mt-2 text-[9px] leading-tight text-primary/40">

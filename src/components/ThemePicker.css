@@ -1,198 +1,63 @@
-/*
- * ThemePicker — "Circular Reveal" theme switcher.
- *
- * Stacked layers, low -> high z-index:
- *   1. .theme-base    — committed OLD background colour, static during a sweep
- *   2. .theme-reveal  — expanding ripple circle, the incoming NEW background.
- *                       Sits BELOW page content, ABOVE the old base, so it
- *                       paints the new colour in from the corner without ever
- *                       touching the text's own colour (no state flash).
- *   3. page content   — z-index >= 10 (the <main>)
- *   4. .theme-picker  — the fixed toggle button + fanned colour dots (top)
- *
- * The colour only commits to .theme-base once the circle's transform transition
- * has fully ended (onTransitionEnd), after which the circle is reset to scale(0)
- * silently. Because base now equals the ripple colour, the reset is invisible.
- *
- * The ripple grows from the top-right corner (transform-origin) as a 250vw circle,
- * so its arc always clears the bottom-left of any viewport before it finishes.
- */
+/* ThemePicker - corner toggle and its fan of theme dots. */
 
-/* ------------------------------------------------------------------ */
-/* 1. Committed background layer (behind everything, holds OLD colour)  */
-/* ------------------------------------------------------------------ */
-.theme-base {
-  position: fixed;
-  inset: 0;
-  z-index: 0;                 /* page content lives at z-index >= 10 */
-  pointer-events: none;
-}
-
-/* ------------------------------------------------------------------ */
-/* 2. Expanding ripple circle — the incoming NEW background            */
-/* ------------------------------------------------------------------ */
-.theme-reveal-wrap {
-  position: fixed;
-  inset: 0;
-  z-index: 1;                 /* ABOVE old base, BELOW page content */
-  overflow: hidden;           /* clip the oversized circle -> no scrollbars */
-  pointer-events: none;
-}
-
-.theme-reveal {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 250vw;
-  height: 250vw;
-  border-radius: 50%;
-  /* Anchor growth to the top-right corner and push it half off-screen
-     so the circle's centre aligns with the toggle button. */
-  transform-origin: top right;
-  transform: translate(50%, -50%) scale(0);
-  will-change: transform;
-}
-
-/* Active ripple: the liquid sweep across the screen */
-.theme-reveal.is-expanding {
-  transform: translate(50%, -50%) scale(1);
-  transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-/* ------------------------------------------------------------------ */
-/* 3. Picker chrome — toggle button + colour dots                      */
-/* ------------------------------------------------------------------ */
 .theme-picker {
   position: fixed;
-  top: 0;                     /* origin sits ON the viewport's top-right corner */
-  right: 0;
-  z-index: 100;               /* always clickable, above the ripple */
-  width: 0;
-  height: 0;
-}
-
-/* Central toggle — nudged down-left off the corner so it's fully on-screen. */
-.theme-toggle {
-  position: absolute;
-  top: 14px;
-  right: 14px;                /* offsets from the corner into the visible area */
-  display: grid;
-  place-items: center;
+  top: 18px;
+  right: 14px;
+  z-index: 100;
   width: 44px;
   height: 44px;
-  border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  cursor: pointer;
-  z-index: 2;                 /* above the ring hub */
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
-    background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
-.theme-toggle:hover {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-/* Rotate + glow when the dial is open */
-.theme-picker.is-open .theme-toggle {
-  transform: rotate(135deg);
-  box-shadow: 0 0 18px rgba(255, 255, 255, 0.35);
-}
-
-/*
- * Wheel hit-area — invisible disc centred on the corner hub. Catches the wheel
- * event across the whole dial face (over dots AND the empty gaps between them),
- * so scrolling anywhere inside the dial spins the ring. Below the dots so their
- * clicks still land; disabled until the dial opens.
- */
-.theme-hit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  border-radius: 9999px;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.theme-picker.is-open .theme-hit {
-  pointer-events: auto;
-}
-
-/*
- * The ring — a full circle of dots orbiting the toggle's centre (the corner).
- * Its own box is zero-size at the toggle centre; each dot is absolutely placed
- * and transformed out onto the ring. Only the lower-left quarter lands on-screen;
- * the rest overflows past the top/right viewport edges and is clipped by them.
- *
- * The ring is collapsed (scale 0) + hidden until the dial opens. A smooth
- * transition on --rot would fight the wheel, so rotation itself is instant while
- * the open/close scale eases.
- */
-.theme-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  z-index: 1;
-  pointer-events: none;       /* dots re-enable it; empty ring area stays click-through */
-  opacity: 0;
-  transform: scale(0.2);
-  transform-origin: center;
-  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
-}
-
-.theme-picker.is-open .theme-ring {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-/* Colour dots — placed on the ring by an inline transform (angle + --rot). */
+.theme-toggle,
 .theme-dot {
   position: absolute;
-  top: -13px;                 /* centre the 26px dot on the ring's centre point */
-  left: -13px;
-  width: 26px;
-  height: 26px;
+  display: grid;
+  place-items: center;
   border-radius: 9999px;
-  border: 2px solid rgba(255, 255, 255, 0.85);
-  cursor: pointer;
-  pointer-events: auto;
-  /* Inline transform sets rotation+translate; keep box-shadow/border animated. */
-  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
-.theme-dot:hover {
-  box-shadow: 0 0 14px 2px currentColor;
+.theme-toggle {
+  inset: 0;
+  border: 1px solid rgb(var(--outline-variant));
+  background: rgb(var(--surface-low));
+  color: rgb(var(--on-surface));
 }
 
-/* Currently active colour gets a ring */
-.theme-dot.is-active {
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.55);
-  border-color: #fff;
+/* Dots rest hidden behind the toggle, then travel out to --x / --y. */
+.theme-dot {
+  top: 4px;
+  left: 4px;
+  width: 36px;
+  height: 36px;
+  color: #10131a;
+  font: 800 15px/1 Manrope, sans-serif;
+  box-shadow: 0 0 0 2px rgb(var(--bg)), 0 2px 10px rgb(0 0 0 / 0.35);
+  visibility: hidden;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s, visibility 0.3s;
 }
 
-/*
- * OPTIONAL text-flip hook (off by default).
- * If a theme needs the TEXT colour to invert as the circle passes beneath it,
- * add class `theme-blend` to the content wrapper. Only enable when content is
- * plain text — it inverts images and accent colours too.
- */
-.theme-blend {
-  mix-blend-mode: difference;
+.theme-picker.is-open .theme-dot {
+  visibility: visible;
+  opacity: 1;
+  transform: translate(var(--x), var(--y));
 }
 
-/* Respect reduced-motion: skip the sweep, snap instantly */
+/* The active theme wears a second ring. */
+.theme-dot[aria-pressed='true'] {
+  box-shadow: 0 0 0 2px rgb(var(--bg)), 0 0 0 4px rgb(var(--on-surface));
+}
+
+.theme-toggle:focus-visible,
+.theme-dot:focus-visible {
+  outline: 2px solid rgb(var(--on-surface));
+  outline-offset: 4px;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .theme-reveal.is-expanding {
+  .theme-dot {
     transition: none;
-  }
-  .theme-dot,
-  .theme-toggle {
-    transition: opacity 0.2s ease;
   }
 }
