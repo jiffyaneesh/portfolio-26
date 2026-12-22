@@ -141,6 +141,13 @@ export type OpenSourceContribution = {
   additions: number;
   deletions: number;
   filesChanged: number;
+  /** Head branch of the PR, shown on the draggable merge rail. */
+  branch: string;
+  /** Which recreation of the bug to show (see `BugScene.tsx`). */
+  scene: 'notification' | 'headless';
+  /** Captions for that scene without and with the fix. */
+  before: string;
+  after: string;
 };
 
 /**
@@ -151,9 +158,9 @@ export const openSourceContributions: OpenSourceContribution[] = [
   {
     repo: 'zed-industries/gpui',
     number: 867,
-    title: 'Set desktop-entry hint on Linux system notifications',
+    title: "Give Zed's Linux notifications their icon back",
     summary:
-      'Stored the app identifier in LinuxCommon and attached notify_rust::Hint::DesktopEntry so XDG notification daemons resolve the app icon and grouping from its .desktop file, backed by unit tests.',
+      'GPUI, the UI framework behind Zed, dropped the app identifier before sending a notification. I stored it and passed it along as the desktop-entry hint, so Linux can find the right .desktop file. Unit tests cover the hint.',
     url: 'https://github.com/zed-industries/gpui/pull/867',
     language: 'Rust',
     status: 'merged',
@@ -161,13 +168,17 @@ export const openSourceContributions: OpenSourceContribution[] = [
     additions: 71,
     deletions: 18,
     filesChanged: 3,
+    branch: 'fix/linux-notification-desktop-entry',
+    scene: 'notification',
+    before: 'Before: a generic icon, filed under "Other".',
+    after: 'After: the Zed icon, grouped under Zed.',
   },
   {
     repo: 'browser-use/browser-use',
     number: 5475,
-    title: 'Honor BROWSER_USE_HEADLESS in BrowserProfile',
+    title: 'Make headless mode listen to its own setting',
     summary:
-      'Wired BrowserLaunchArgs.headless to parse BROWSER_USE_HEADLESS via default_factory while preserving display-detection fallback, explicit overrides, and parametrized pytest coverage.',
+      'BROWSER_USE_HEADLESS did nothing when you used the library directly. BrowserProfile now reads it as the default, an explicit headless argument still wins, and leaving it unset still falls back to display detection.',
     url: 'https://github.com/browser-use/browser-use/pull/5475',
     language: 'Python',
     status: 'merged',
@@ -175,6 +186,10 @@ export const openSourceContributions: OpenSourceContribution[] = [
     additions: 114,
     deletions: 110,
     filesChanged: 2,
+    branch: 'fix/issue-5420-honor-browser-use-headless',
+    scene: 'headless',
+    before: 'Before: headless is on, but a browser window opens anyway.',
+    after: 'After: same command, no window.',
   },
 ];
 
