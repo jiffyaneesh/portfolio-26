@@ -164,7 +164,7 @@ const App = () => {
         {/* Theme switcher (fixed top-right) and page backdrop */}
         <ThemePicker />
 
-        <main className="relative z-10 mx-auto w-[90%] max-w-5xl pb-4 pt-24 md:w-[60%]">
+        <main className="relative z-10 mx-auto w-[90%] max-w-5xl pb-4 pt-24 lg:w-[60%]">
           <Hero />
           <About />
           <Work />

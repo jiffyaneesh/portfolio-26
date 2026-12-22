@@ -109,8 +109,8 @@ const Hero = () => {
         <ResumeButton />
       </div>
 
-      {/* ── Live stats: side by side only when each card has 19rem to itself ── */}
-      <div className="mt-14 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))]">
+      {/* ── Live stats: LeetCode and Chess split the row 50/50 above phones ── */}
+      <div className="mt-14 grid gap-5 sm:grid-cols-2">
         <LeetCodeProfile />
         <ChessProfile />
         <div className="col-span-full min-w-0">

@@ -11,7 +11,7 @@
  *
  * Backdrop art must never sit behind text. The content column is the middle 60%
  * of the page (see <main> in App.tsx), so art keeps to the outer 19vw on each
- * side and is dropped on phones, where there are no gutters.
+ * side and is dropped below 1024px, where there are no gutters.
  */
 
 /* -------------------------------------------------------------- defaults */
@@ -271,7 +271,7 @@
   transform: rotate(-5deg);
 }
 
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   [data-theme] .theme-backdrop::before,
   [data-theme='p5r'] .theme-backdrop::after {
     display: none;

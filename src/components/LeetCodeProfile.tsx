@@ -53,7 +53,7 @@ const LeetCodeProfile = () => {
   ];
 
   return (
-    <div className="surface flex flex-col p-6">
+    <div className="surface flex min-w-0 flex-col p-5 xl:p-6">
       <div className="flex items-baseline justify-between gap-4">
         <a
           href={`https://leetcode.com/u/${USERNAME}/`}
@@ -82,7 +82,7 @@ const LeetCodeProfile = () => {
           <span key={l.label} className={`rounded-full ${l.shade}`} style={{ flexGrow: l.value }} />
         ))}
       </div>
-      <dl className="mt-3 flex justify-between font-label text-sm">
+      <dl className="mt-3 flex flex-wrap justify-between gap-x-3 font-label text-sm">
         {levels.map((l) => (
           <div key={l.label} className="flex gap-1.5">
             <dt className="text-outline">{l.label}</dt>

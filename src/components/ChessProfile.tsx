@@ -63,7 +63,7 @@ export default function ChessProfile() {
         >
           {piece && (
             <span
-              className={`text-[17px] leading-none font-bold ${
+              className={`text-[12px] leading-none xl:text-[17px] font-bold ${
                 piece.color === 'w'
                   ? 'text-white drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.85)]'
                   : 'text-[#1e1e1e] drop-shadow-[0_1px_1px_rgba(255,255,255,0.7)]'
@@ -85,7 +85,7 @@ export default function ChessProfile() {
 
   return (
     <>
-      <div className="surface flex justify-between gap-6 p-6">
+      <div className="surface flex min-w-0 justify-between gap-4 p-5 xl:gap-6 xl:p-6">
         <div className="flex min-w-0 flex-1 flex-col">
           <a
             href="https://www.chess.com/member/aneesh1024"
@@ -116,11 +116,11 @@ export default function ChessProfile() {
         >
           <span
             aria-hidden="true"
-            className="grid h-32 w-32 grid-cols-8 grid-rows-8 overflow-hidden rounded-lg"
+            className="grid h-24 w-24 grid-cols-8 xl:h-32 xl:w-32 grid-rows-8 overflow-hidden rounded-lg"
           >
             {boardCells}
           </span>
-          <span className="mt-3 block font-label text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 group-hover/puzzle:decoration-primary">
+          <span className="mx-auto mt-3 block max-w-24 font-label xl:max-w-32 text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 group-hover/puzzle:decoration-primary">
             {t('chessSolve')}: {t('chessPuzzle')}
           </span>
         </button>

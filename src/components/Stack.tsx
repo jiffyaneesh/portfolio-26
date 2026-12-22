@@ -1,8 +1,12 @@
 import { skillGroups } from '@/data/content';
 import { useTranslation } from '@/context/TranslationContext';
+import SkillNetwork from './SkillNetwork';
 import SectionHeading from './SectionHeading';
 
-/** Stack: skills by area, on the same two-column grid as Experience. */
+/**
+ * Stack: an interactive skill network. Phones get the same skills as a plain
+ * list, because the graph needs width; screen readers always get the list.
+ */
 const Stack = () => {
   const { t } = useTranslation();
 
@@ -10,7 +14,11 @@ const Stack = () => {
     <section id="stack" className="section">
       <SectionHeading title={t('stackTitle')} />
 
-      <dl className="divide-y divide-outline-variant/50">
+      <div aria-hidden="true" className="hidden select-none sm:block">
+        <SkillNetwork />
+      </div>
+
+      <dl className="sm:sr-only divide-y divide-outline-variant/50">
         {skillGroups.map((group) => (
           <div
             key={group.title}
