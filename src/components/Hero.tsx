@@ -9,6 +9,7 @@ import ChessProfile from './ChessProfile';
 import GitHubContributions from './GitHubContributions';
 import { useTranslation } from '@/context/TranslationContext';
 import GalleryOverlay from './GalleryOverlay';
+import PersonaScene from './PersonaScene';
 import ResumeButton from './ResumeButton';
 import { fireConfetti } from './TerminalFX';
 
@@ -108,6 +109,9 @@ const Hero = () => {
       <div className="mt-8">
         <ResumeButton />
       </div>
+
+      {/* ── What the active Persona theme refers to; nothing in light and dark ── */}
+      <PersonaScene />
 
       {/* ── Live stats: LeetCode and Chess split the row 50/50 above phones ── */}
       <div className="mt-14 grid gap-5 sm:grid-cols-2">

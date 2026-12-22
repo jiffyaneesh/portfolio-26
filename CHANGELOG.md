@@ -5,6 +5,7 @@ All notable changes to this project will be documented in this file.
 ## [Unreleased]
 
 ### Added
+- **Persona references for people who never played** (new `src/components/PersonaScene.tsx` + `.css`, `src/assets/image/persona/`, `Hero`, `Footer`, `src/themes.css`, `src/data/translations.ts`): each Persona theme now has a card in the hero that says what the game is about and gives one thing to do. P3R shows the Dark Hour tower under tonight's real moon phase and opens the Dark Hour; P4G shows the Midnight Channel, where glasses clear the fog; P5R shows a calling card that turns over. The tower, TV and masked thief also stand in the page gutters. All art is original, and the footer credits ATLUS and SEGA.
 - **Open Source contributions section** (`src/components/OpenSource.tsx`, `src/data/content.ts`, `src/data/translations.ts`, wired in `src/App.tsx` and `src/components/Header.tsx`): added an upstream open source showcase with curvy spotlight cards, merged status pills, language badges, diff stats, and animated double-arrow PR links. Seeded with merged PRs `zed-industries/gpui#867` and `browser-use/browser-use#5475`.
 - **Animated ResumeCapsule CTA** (`src/components/ResumeCapsule.tsx`, `src/components/Hero.tsx`): removed the Hero Work button and replaced the plain resume text link with a curvy, pointer-lit glass capsule featuring a spring-tilting document emblem, rolling vertical label reveal (`Aneesh_2026.pdf`), and double-arrow glide.
 

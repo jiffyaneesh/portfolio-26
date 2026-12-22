@@ -271,6 +271,29 @@
   transform: rotate(-5deg);
 }
 
+/* ------------------------------------------------- landmarks in the gutters */
+/* The same drawings PersonaScene explains, so the reference stays on screen. */
+@media (min-width: 1024px) {
+  [data-theme='p3r'] .theme-backdrop {
+    background:
+      url('./assets/image/persona/tower.svg') 1vw 100% / 16vw auto no-repeat,
+      radial-gradient(26vw 50vh at 9vw 82%, rgb(64 150 235 / 0.6), transparent),
+      linear-gradient(#0c2f7a, #071a45 45%, #030a1c);
+  }
+  [data-theme='p4g'] .theme-backdrop {
+    background:
+      url('./assets/image/persona/tv.svg') calc(100% - 2vw) calc(100% - 90px) / 14vw auto no-repeat,
+      /* its screen, behind the hole in the drawing */
+      linear-gradient(#141b3c, #2b3768) calc(100% - 5.6vw) calc(100% - 90px - 2vw) / 9.7vw 7.4vw no-repeat,
+      rgb(var(--bg));
+  }
+  [data-theme='p5r'] .theme-backdrop {
+    background:
+      url('./assets/image/persona/thief.svg') 2.5vw 14vh / 13vw auto no-repeat,
+      rgb(var(--bg));
+  }
+}
+
 @media (max-width: 1023px) {
   [data-theme] .theme-backdrop::before,
   [data-theme='p5r'] .theme-backdrop::after {

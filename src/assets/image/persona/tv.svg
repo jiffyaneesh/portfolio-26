@@ -1,0 +1,7 @@
+<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 270'>
+<path d='M118 40 82 4M176 40 224 2' stroke='#1c1400' stroke-width='6' stroke-linecap='round'/>
+<path d='M58 236h36l-8 30H66zM226 236h36l-8 30h-20z' fill='#1c1400'/>
+<path fill-rule='evenodd' fill='#e8432e' stroke='#1c1400' stroke-width='6' d='M28 38H292Q314 38 314 60V218Q314 240 292 240H28Q6 240 6 218V60Q6 38 28 38ZM46 60Q28 60 28 78V200Q28 218 46 218H214Q232 218 232 200V78Q232 60 214 60Z'/>
+<circle cx='273' cy='88' r='19' fill='#ffd91a' stroke='#1c1400' stroke-width='5'/><path d='M273 88V73' stroke='#1c1400' stroke-width='5' stroke-linecap='round'/>
+<circle cx='273' cy='138' r='13' fill='#fff4b0' stroke='#1c1400' stroke-width='5'/>
+<path d='M254 172h38M254 187h38M254 202h38' stroke='#1c1400' stroke-width='5' stroke-linecap='round'/></svg>
