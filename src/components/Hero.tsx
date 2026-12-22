@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import { ArrowUpRight, MapPin } from 'lucide-react';
+import { MapPin } from 'lucide-react';
 import { personal } from '@/data/content';
 import Profile from '@/assets/image/gallery/1.webp';
 import AltProfile from '@/assets/image/gallery/3.webp';
@@ -9,10 +9,9 @@ import ChessProfile from './ChessProfile';
 import GitHubContributions from './GitHubContributions';
 import { useTranslation } from '@/context/TranslationContext';
 import GalleryOverlay from './GalleryOverlay';
-import Magnetic from './Magnetic';
 import Typewriter from './Typewriter';
+import ResumeCapsule from './ResumeCapsule';
 import { fireConfetti } from './TerminalFX';
-import { trackResumeDownload } from '@/lib/analytics';
 
 /* Rotating one-liners for the identity typewriter — half real, half playful. */
 const ROLES = [
@@ -73,7 +72,7 @@ const Hero = () => {
         style={{ paddingBottom: OVERLAP }}
       >
         {/* Landscape banner */}
-        <div className="relative h-44 w-full overflow-hidden rounded-soft sm:h-56">
+        <div className="relative h-44 w-full overflow-hidden rounded-3xl border border-outline-variant/25 sm:h-56">
           <img
             src={Landscape}
             alt="Banner"
@@ -136,31 +135,9 @@ const Hero = () => {
         {t('headline')}
       </p>
 
-      {/* ── CTAs ── */}
+      {/* ── Primary CTA: creative Resume capsule (Work button removed) ── */}
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <Magnetic strength={0.12}>
-          <a
-            href="#work"
-            className="inline-flex items-center gap-2 rounded-soft bg-gradient-to-br from-primary to-primary-container px-5 py-2.5 font-label text-[11px] font-bold uppercase tracking-label text-on-primary transition-transform duration-300 hover:scale-[0.98]"
-          >
-            {t('navWork')}
-          </a>
-        </Magnetic>
-        <Magnetic strength={0.12}>
-          <a
-            href={personal.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={trackResumeDownload}
-            className="group inline-flex items-center gap-1.5 font-label text-[11px] font-bold uppercase tracking-label text-primary"
-          >
-            {t('resumeButton')}
-            <ArrowUpRight
-              size={15}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </a>
-        </Magnetic>
+        <ResumeCapsule />
       </div>
 
       {/* ── Widgets (LeetCode + Chess.com) ── */}

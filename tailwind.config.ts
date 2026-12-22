@@ -60,7 +60,14 @@ export default {
         'outline-variant': '#3d4a43',
       },
       borderRadius: {
-        soft: '0.25rem',
+        // Upgraded from sharp 0.25rem to generous 1rem for a smoother, curvier feel.
+        soft: '1rem',
+        curvy: '1.5rem',
+      },
+      transitionTimingFunction: {
+        // Custom smooth deceleration & playful spring overshoot curves.
+        smooth: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        spring: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
       },
       boxShadow: {
         soft: '0 12px 30px rgb(0 0 0 / 0.18)',
