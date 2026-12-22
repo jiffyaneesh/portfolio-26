@@ -1,7 +1,5 @@
 import { Fragment, type ReactNode } from 'react';
-import { Quote } from 'lucide-react';
 import { useTranslation } from '@/context/TranslationContext';
-import { useReveal } from '@/hooks/useReveal';
 import type { Language } from '@/data/translations';
 import SectionHeading from './SectionHeading';
 
@@ -68,7 +66,7 @@ const TooltipWord = ({ word, tip }: BioTooltip) => (
     {/* Card — hidden by default, fades + slides up on hover/focus. */}
     <span
       role="tooltip"
-      className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-56 -translate-x-1/2 translate-y-1 rounded-xl border border-primary/20 bg-surface-container-highest px-3.5 py-2.5 text-center font-body text-sm not-italic leading-snug text-on-surface opacity-0 shadow-floating transition-all duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
+      className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 w-56 -translate-x-1/2 translate-y-1 rounded-xl border border-outline-variant bg-surface-container-highest px-3.5 py-2.5 text-center font-body text-sm not-italic leading-snug text-on-surface opacity-0 shadow-floating transition-all duration-200 ease-out group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100"
     >
       {tip}
       {/* Caret pointing down at the trigger word. */}
@@ -97,60 +95,24 @@ const renderBio = (text: string, tips: BioTooltip[]): ReactNode => {
   });
 };
 
-/**
- * About — long-form serif prose (the "writing" voice) with a few animated
- * tooltip words, closed out by a signature quote. Generous whitespace signals
- * slow reading.
- */
+/** About: long-form serif prose with a few tooltip words, closed by a quote. */
 const About = () => {
-  const { ref, visible } = useReveal();
-  const { t, tArray, language } = useTranslation();
+  const { t, language } = useTranslation();
   const tips = TOOLTIPS[language] ?? TOOLTIPS.en;
 
   return (
-    <section
-      id="about"
-      ref={ref}
-      className={`mt-28 transition-all duration-700 ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-      }`}
-    >
-      <SectionHeading
-        eyebrow={t('aboutEyebrow')}
-        title={t('aboutTitle')}
-        accent={t('aboutAccent')}
-        accentWords={tArray('aboutAccentWords')}
-      />
+    <section id="about" className="section">
+      <SectionHeading title={t('aboutTitle')} />
 
-      <div className="space-y-6">
-        <p className="font-body text-lg leading-[1.8] text-on-surface-variant">
-          {renderBio(t('bio0'), tips)}
-        </p>
-        <p className="font-body text-lg leading-[1.8] text-on-surface-variant">
-          {renderBio(t('bio1'), tips)}
-        </p>
-        <p className="font-body text-lg leading-[1.8] text-on-surface-variant">
-          {renderBio(t('bio2'), tips)}
-        </p>
+      <div className="max-w-[68ch] space-y-6 font-body text-lg leading-[1.8] text-on-surface-variant">
+        <p>{renderBio(t('bio0'), tips)}</p>
+        <p>{renderBio(t('bio1'), tips)}</p>
+        <p>{renderBio(t('bio2'), tips)}</p>
       </div>
 
-      {/* Signature quote - curvy glass-tinted pullquote */}
-      <figure className="relative mt-10 overflow-hidden rounded-3xl border border-primary/20 bg-primary/[0.06] p-7 pl-14 shadow-floating transition-all duration-300 ease-smooth hover:border-primary/35">
-        {/* Accent bar on the left edge */}
-        <span className="absolute inset-y-4 left-3 w-1 rounded-full bg-gradient-to-b from-primary to-primary-container" />
-        {/* Oversized decorative quote glyph */}
-        <Quote
-          size={28}
-          className="absolute left-6 top-6 text-primary/50"
-          fill="currentColor"
-        />
-        <blockquote className="font-body text-lg italic leading-relaxed text-on-surface sm:text-xl">
-          Corruption is just legacy code nobody wants to refactor.
-        </blockquote>
-        <figcaption className="mt-3 font-label text-[11px] font-bold uppercase tracking-label text-primary">
-          ~ Me
-        </figcaption>
-      </figure>
+      <blockquote className="mt-12 max-w-[30ch] text-balance font-body text-2xl italic leading-snug text-on-surface sm:text-3xl">
+        Corruption is just legacy code nobody wants to refactor.
+      </blockquote>
     </section>
   );
 };

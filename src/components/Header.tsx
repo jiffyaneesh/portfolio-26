@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
-import { personal, links } from '@/data/content';
+import { links } from '@/data/content';
 import { useTranslation } from '@/context/TranslationContext';
 import { LANGUAGES, Language } from '@/data/translations';
-import { Globe, ChevronDown, PenLine } from 'lucide-react';
-import Magnetic from './Magnetic';
+import { ChevronDown } from 'lucide-react';
 import { trackGithubClick, trackExternalLink } from '@/lib/analytics';
 
 const navItems = [
@@ -49,59 +48,58 @@ const Header = () => {
   };
 
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center px-3 pt-3">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-50 flex justify-center pl-3 pr-[4.5rem] pt-3 lg:px-20">
       <div
         className={`pointer-events-auto flex h-14 w-full max-w-5xl items-center justify-between px-5 transition-all duration-500 ease-smooth ${
           scrolled
-            ? 'rounded-full border border-outline-variant/45 bg-surface-container-low/75 shadow-floating backdrop-blur-xl'
-            : 'rounded-full border border-transparent bg-transparent'
+            ? 'rounded-btn border border-outline-variant/60 bg-surface-container-low/90 backdrop-blur-xl'
+            : 'rounded-btn border border-transparent'
         }`}
       >
         {/* Brand */}
         <a
           href="#top"
-          className="font-headline text-lg font-black tracking-tight text-on-surface transition-opacity duration-200 hover:opacity-90"
+          className="font-headline text-lg font-bold tracking-tight text-on-surface"
         >
-          Aneesh<span className="text-primary">.</span>
+          Aneesh
         </a>
 
         {/* Navigation links */}
-        <nav className="hidden items-center gap-5 md:flex">
+        <nav className="hidden items-center gap-6 lg:flex">
           {navItems.map((item) => (
             <a
               key={item.name}
               href={item.href}
-              className="rounded-full px-2.5 py-1 font-label text-[11px] font-bold uppercase tracking-label text-on-surface-variant transition-all duration-200 ease-smooth hover:bg-white/[0.05] hover:text-white"
+              className="nav-link"
             >
               {t(item.tKey)}
             </a>
           ))}
 
-          {/* Blogs - distinct pill UI, opens external blog in a new tab */}
           <a
             href="https://blogs.aneesh-sharma.me"
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => trackExternalLink('https://blogs.aneesh-sharma.me', 'blog')}
-            className="group flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3.5 py-1 font-label text-[11px] font-bold uppercase tracking-label text-primary transition-all duration-300 ease-smooth hover:border-primary hover:bg-primary/20 hover:shadow-[0_0_16px_rgb(var(--primary)/0.35)]"
+            className="nav-link"
           >
-            <PenLine size={12} className="transition-transform duration-300 ease-spring group-hover:-rotate-12" />
             {t('navBlogs')}
           </a>
         </nav>
 
         {/* Action controls (Language Picker + GitHub Link) */}
-        <div className="flex items-center gap-3.5">
+        <div className="flex items-center gap-5">
           {/* Language selector */}
           <div className="relative" ref={dropdownRef}>
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-1.5 rounded-full border border-outline-variant/35 bg-surface-container-low/50 px-2.5 py-1 font-mono text-[10px] text-on-surface-variant transition-all duration-200 ease-smooth hover:border-primary/50 hover:text-white"
+              aria-label="Language"
+              aria-expanded={dropdownOpen}
+              className="nav-link flex items-center gap-1"
             >
-              <Globe size={12} className="text-primary" />
-              <span>{LANGUAGES.find((l) => l.code === language)?.label || 'EN'}</span>
+              {LANGUAGES.find((l) => l.code === language)?.label || 'EN'}
               <ChevronDown
-                size={10}
+                size={14}
                 className={`opacity-60 transition-transform duration-200 ease-smooth ${
                   dropdownOpen ? 'rotate-180' : ''
                 }`}
@@ -109,12 +107,12 @@ const Header = () => {
             </button>
 
             {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-28 origin-top-right animate-pop-in rounded-2xl border border-outline-variant/35 bg-surface-container-high/95 p-1.5 shadow-floating backdrop-blur-xl">
+              <div className="absolute right-0 mt-2 w-32 origin-top-right animate-pop-in rounded-xl border border-outline-variant bg-surface-container-highest p-1.5 shadow-floating">
                 {LANGUAGES.map((lang) => (
                   <button
                     key={lang.code}
                     onClick={() => handleLanguageSelect(lang.code)}
-                    className={`w-full rounded-xl px-2.5 py-1.5 text-left font-mono text-[10px] transition-colors duration-150 hover:bg-white/10 hover:text-white ${
+                    className={`w-full rounded-lg px-2.5 py-1.5 text-left font-label text-sm hover:bg-on-surface/10 ${
                       lang.code === language ? 'bg-primary/15 text-primary' : 'text-on-surface-variant'
                     }`}
                   >
@@ -129,18 +127,15 @@ const Header = () => {
             )}
           </div>
 
-          {/* External link */}
-          <Magnetic strength={0.12}>
-            <a
-              href={links.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackGithubClick('header')}
-              className="rounded-full px-2.5 py-1 font-label text-[11px] font-bold uppercase tracking-label text-primary transition-all duration-300 ease-smooth hover:bg-primary/10 hover:drop-shadow-[0_0_12px_rgb(var(--primary)/0.65)]"
-            >
-              GitHub ↗
-            </a>
-          </Magnetic>
+          <a
+            href={links.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackGithubClick('header')}
+            className="nav-link"
+          >
+            GitHub
+          </a>
         </div>
       </div>
     </header>

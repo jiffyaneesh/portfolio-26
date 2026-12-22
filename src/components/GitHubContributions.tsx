@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { links } from '@/data/content';
 
 /* ─────────────────────────────────────────────────────────────────
@@ -9,8 +10,7 @@ import { links } from '@/data/content';
  *  • Animated tooltip on cell hover (fade + slide, 150 ms)
  *    - Shows count + nicely-formatted date
  *    - Downward caret arrow pointing to the hovered cell
- *  • Clicking anywhere on the graph opens the GitHub profile
- *  • Month labels row, total count + Less/More legend
+ *  • Month labels row and yearly total
  * ───────────────────────────────────────────────────────────────── */
 
 type Day = {
@@ -35,24 +35,17 @@ const MONTHS = [
   'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
 ];
 
-/**
- * Contribution-level colours — Stdout mint ramp.
- * 0 = empty surface, 1 → 4 = faint → primary accent.
- */
+/** Contribution-level colours: empty cell, then rising strengths of the accent. */
 const LEVEL_COLOR: Record<number, string> = {
-  0: '#1a1f2d',  // surface-container
-  1: '#0c3124',  // very sparse
-  2: '#125c3f',  // moderate
-  3: '#2ebf91',  // primary-container
-  4: '#55ddad',  // primary (full accent)
+  0: 'rgb(var(--outline-variant) / 0.4)',
+  1: 'rgb(var(--primary) / 0.3)',
+  2: 'rgb(var(--primary) / 0.5)',
+  3: 'rgb(var(--primary) / 0.75)',
+  4: 'rgb(var(--primary))',
 };
 
 /** Colour used for the tooltip card background + caret */
-const TOOLTIP_BG = '#2f3443'; // surface-container-highest
-
-const CELL   = 11; // px — cell size
-const GAP    = 3;  // px — gap between cells
-const WEEK_W = CELL + GAP; // 14 px per week column
+const TOOLTIP_BG = 'rgb(var(--surface-highest))';
 
 /* ── helpers ──────────────────────────────────────────────────── */
 
@@ -146,20 +139,18 @@ const GitHubContributions = () => {
   const monthLabels = buildMonthLabels(weeks);
 
   return (
-    <section className="relative mt-10 w-full">
-
-      {/* ── eyebrow — clicks to GitHub ── */}
-      <a
-        href={links.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="mb-4 inline-flex items-center gap-1.5 font-label text-[11px] font-bold uppercase tracking-label text-outline transition-colors duration-200 hover:text-on-surface"
-      >
-        GitHub Contributions
-        <span className="normal-case tracking-normal text-primary/60">
-          • @{GITHUB_USERNAME}
-        </span>
-      </a>
+    <div className="surface p-6">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+        <a href={links.github} target="_blank" rel="noopener noreferrer" className="card-link">
+          GitHub
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+        {!loading && !error && (
+          <span className="font-label text-sm text-outline">
+            {total.toLocaleString()} contributions in the last year
+          </span>
+        )}
+      </div>
 
       {/* ── loading ── */}
       {loading && (
@@ -179,15 +170,9 @@ const GitHubContributions = () => {
         </div>
       )}
 
-      {/* ── graph — clicking opens GitHub ── */}
+      {/* ── graph: scrolls sideways on narrow screens ── */}
       {!loading && !error && (
-        <a
-          href={links.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block overflow-x-auto rounded-3xl w-full border border-outline-variant/30 bg-surface-container-low/25 p-5 transition-all duration-300 ease-smooth hover:border-primary/35"
-          style={{ cursor: 'pointer', textDecoration: 'none' }}
-        >
+        <div className="overflow-x-auto">
           <div className="w-full min-w-[720px]">
 
             {/* Month labels */}
@@ -215,44 +200,14 @@ const GitHubContributions = () => {
                       className="w-full aspect-square rounded-[3px] sm:rounded-[3px]"
                       style={{
                         backgroundColor: LEVEL_COLOR[day.level] ?? LEVEL_COLOR[0],
-                        // Subtle glow on the most-active cells
-                        boxShadow:
-                          day.level === 4
-                            ? '0 0 6px rgba(85,221,173,0.45)'
-                            : undefined,
-                        cursor: 'inherit',
-                        transition: 'filter 100ms ease',
                       }}
-                      onFocus={() => {}}
                     />
                   ))}
                 </div>
               ))}
             </div>
-
-            {/* Footer */}
-            <div className="mt-3 flex items-center justify-between">
-              <span className="font-body text-xs text-outline">
-                {total.toLocaleString()} contributions in the last year
-              </span>
-
-              <div className="flex items-center gap-1.5">
-                <span className="font-label text-[10px] text-outline">Less</span>
-                {([0, 1, 2, 3, 4] as const).map((l) => (
-                  <div
-                    key={l}
-                    style={{
-                      width: CELL, height: CELL, borderRadius: 2,
-                      backgroundColor: LEVEL_COLOR[l],
-                    }}
-                  />
-                ))}
-                <span className="font-label text-[10px] text-outline">More</span>
-              </div>
-            </div>
-
           </div>
-        </a>
+        </div>
       )}
 
       {/* ── Animated tooltip ─────────────────────────────────────
@@ -278,7 +233,7 @@ const GitHubContributions = () => {
         >
           {/* Card */}
           <div
-            className="relative rounded-xl border border-white/10 px-3 py-2 shadow-floating"
+            className="relative rounded-xl border border-outline-variant/60 px-3 py-2 shadow-floating"
             style={{ backgroundColor: TOOLTIP_BG, minWidth: 140 }}
           >
             {/* Count — prominent */}
@@ -312,7 +267,7 @@ const GitHubContributions = () => {
         </div>
       )}
 
-    </section>
+    </div>
   );
 };
 

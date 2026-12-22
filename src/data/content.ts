@@ -129,6 +129,9 @@ export const projects: Project[] = [
 
 /* -------------------------------------------------------------- open source */
 
+/** The few lines of a diff worth showing. Keep each side to three lines or so. */
+export type Patch = { file: string; removed: string[]; added: string[] };
+
 export type OpenSourceContribution = {
   repo: string;
   number: number;
@@ -143,8 +146,11 @@ export type OpenSourceContribution = {
   filesChanged: number;
   /** Head branch of the PR, shown on the draggable merge rail. */
   branch: string;
-  /** Which recreation of the bug to show (see `BugScene.tsx`). */
-  scene: 'notification' | 'headless';
+  /**
+   * What the stage shows. For a new PR, paste the key lines as a `Patch`; the
+   * named scenes are hand-drawn one-offs in `BugScene.tsx`.
+   */
+  scene: Patch | 'notification' | 'headless';
   /** Captions for that scene without and with the fix. */
   before: string;
   after: string;

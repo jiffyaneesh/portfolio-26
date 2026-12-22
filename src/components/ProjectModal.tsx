@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { X, ChevronLeft, ChevronRight, ArrowUpRight, Github } from 'lucide-react';
 import { projects } from '@/data/content';
 import { useTranslation } from '@/context/TranslationContext';
@@ -105,7 +106,9 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
   const zOffset = isMobile ? -160 : -260;
   const rotateAngle = isMobile ? 42 : 40;
 
-  return (
+  // Portalled to <body>: <main> is its own stacking context, which would leave
+  // the header and theme picker floating above the modal.
+  return createPortal(
     <div
       onMouseDown={(e) => startDrag(e.clientX, e.clientY)}
       onMouseUp={(e) => endDrag(e.clientX, e.clientY, e.target, e.currentTarget)}
@@ -115,15 +118,12 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
       style={{ animation: 'pm-fade 0.25s ease-out' }}
     >
       {/* ── Header ── */}
-      <div onClick={(e) => e.stopPropagation()} className="flex w-full max-w-5xl items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="h-2 w-2 animate-pulse rounded-full bg-primary" />
-          <span className="font-label text-[10px] uppercase tracking-widest text-primary">Aneesh. Work</span>
-        </div>
+      <div onClick={(e) => e.stopPropagation()} className="flex w-full max-w-5xl items-center justify-end">
         <button
           onClick={onClose}
           className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-all hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
           title="Close (Esc)"
+          aria-label="Close"
         >
           <X size={18} />
         </button>
@@ -212,15 +212,14 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
                   <div className="flex h-full w-full flex-col bg-surface-container-low md:flex-row">
                     <div className="relative h-40 w-full shrink-0 overflow-hidden bg-black/40 md:h-full md:w-[52%]">
                       {near && (
-                        <img src={project.image} alt={project.title} draggable={false} className="h-full w-full object-cover" />
+                        <img src={project.image} alt={project.title} draggable={false} className="h-full w-full object-cover object-left-top" />
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-surface-container-low/70 to-transparent md:bg-gradient-to-r" />
                     </div>
 
                     <div className="flex flex-1 flex-col overflow-y-auto p-6 sm:p-8">
                       <div className="flex items-baseline justify-between gap-4">
                         <h3 className="font-headline text-2xl font-bold tracking-tight text-on-surface">{project.title}</h3>
-                        <span className="shrink-0 font-label text-[11px] font-bold uppercase tracking-label text-outline">
+                        <span className="shrink-0 font-label text-sm text-outline">
                           {project.year}
                         </span>
                       </div>
@@ -229,16 +228,7 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
                         {describe(project.title, project.description)}
                       </p>
 
-                      <div className="mt-5 flex flex-wrap gap-2">
-                        {project.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-outline-variant/50 px-2.5 py-1 font-label text-[10px] font-bold uppercase tracking-wide text-outline"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      <p className="mt-5 font-label text-sm leading-relaxed text-outline">{project.tags.join(', ')}</p>
 
                       <div className="mt-auto flex items-center gap-6 pt-6">
                         <a
@@ -246,20 +236,17 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackProjectClick(project.title)}
-                          className="group/link inline-flex items-center gap-1.5 font-label text-[11px] font-bold uppercase tracking-label text-primary"
+                          className="text-link"
                         >
                           {t('liveDemo')}
-                          <ArrowUpRight
-                            size={14}
-                            className="transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5"
-                          />
+                          <ArrowUpRight size={15} aria-hidden="true" />
                         </a>
                         <a
                           href={project.github}
                           target="_blank"
                           rel="noopener noreferrer"
                           onClick={() => trackProjectSourceClick(project.title)}
-                          className="inline-flex items-center gap-1.5 font-label text-[11px] font-bold uppercase tracking-label text-outline transition-colors duration-300 hover:text-on-surface"
+                          className="nav-link inline-flex items-center gap-1.5"
                         >
                           <Github size={14} />
                           {t('sourceCode')}
@@ -275,7 +262,7 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
                     )}
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07090e]/90 via-[#07090e]/30 to-transparent" />
                     <div className="absolute bottom-0 left-0 p-5">
-                      <span className="font-label text-[10px] font-bold uppercase tracking-label text-primary">
+                      <span className="font-label text-sm text-white/70">
                         {project.year}
                       </span>
                       <h4 className="mt-1 font-headline text-lg font-bold text-white">{project.title}</h4>
@@ -299,9 +286,9 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
 
       {/* ── Footer ── */}
       <div onClick={(e) => e.stopPropagation()} className="flex flex-col items-center gap-4">
-        <span className="font-label text-xs tracking-widest text-white/40">
-          <span className="font-bold text-white">{String(index + 1).padStart(2, '0')}</span> /{' '}
-          {String(count).padStart(2, '0')}
+        <span className="font-label text-sm tabular-nums text-white/60">
+          <span className="font-bold text-white">{index + 1}</span> /{' '}
+          {count}
         </span>
         <div className="flex gap-2">
           {projects.map((project, i) => (
@@ -309,7 +296,7 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
               key={project.title}
               onClick={() => onIndexChange(i)}
               className={`h-1.5 cursor-pointer rounded-full transition-all duration-300 ${
-                i === index ? 'w-6 bg-primary' : 'w-1.5 bg-white/10 hover:bg-white/30'
+                i === index ? 'w-6 bg-white' : 'w-1.5 bg-white/10 hover:bg-white/30'
               }`}
               aria-label={`Go to ${project.title}`}
             />
@@ -318,7 +305,8 @@ const ProjectModal = ({ isOpen, index, onClose, onIndexChange }: ProjectModalPro
       </div>
 
       <style>{`@keyframes pm-fade { from { opacity: 0 } to { opacity: 1 } }`}</style>
-    </div>
+    </div>,
+    document.body
   );
 };
 

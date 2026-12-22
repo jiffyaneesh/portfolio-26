@@ -176,7 +176,7 @@ const MergeRail = ({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
       onPointerCancel={handlePointerEnd}
-      className={`group block w-full touch-pan-y select-none rounded-soft px-1 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
+      className={`group block w-full touch-pan-y select-none rounded-lg py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 ${
         dragging ? 'cursor-grabbing' : 'cursor-grab'
       }`}
     >
@@ -221,7 +221,7 @@ const MergeRail = ({
 
       <span className="mt-2 flex items-baseline justify-between gap-4">
         <span className="min-w-0 truncate font-mono text-xs text-outline">{branch}</span>
-        <span className="shrink-0 font-headline text-sm font-semibold text-primary">
+        <span className="shrink-0 font-label text-sm font-semibold text-primary">
           {merged ? undoLabel : mergeLabel}
         </span>
       </span>

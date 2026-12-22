@@ -1,86 +1,55 @@
-import { personal, socials, links } from '@/data/content';
-import { useReveal } from '@/hooks/useReveal';
-import SectionHeading from './SectionHeading';
+import { ArrowUpRight } from 'lucide-react';
+import { links, personal, socials } from '@/data/content';
 import { useTranslation } from '@/context/TranslationContext';
-import FlowingMenu from './FlowingMenu';
-
-import Magnetic from './Magnetic';
 import {
   trackContactClick,
+  trackExternalLink,
   trackGithubClick,
   trackLinkedinClick,
-  trackExternalLink,
 } from '@/lib/analytics';
+import SectionHeading from './SectionHeading';
 
-/**
- * Contact — a closing invitation with a large primary CTA and a list of
- * social handles rendered as interactive flowing menus.
- */
+/** Route each social link to its most specific analytics event. */
+const trackSocial = (label: string, href: string) => {
+  if (label === 'GitHub') trackGithubClick('contact');
+  else if (label === 'LinkedIn') trackLinkedinClick();
+  else trackExternalLink(href, label);
+};
+
+/** Contact: email as the one button, other profiles as a list. */
 const Contact = () => {
-  const { ref, visible } = useReveal();
-  const { t, tArray } = useTranslation();
-
-  const flowingItems = socials.map((s) => {
-    // Route each social to the most specific analytics helper by its label.
-    const onSelect = () => {
-      const label = s.label.toLowerCase();
-      if (label.includes('github')) trackGithubClick('contact');
-      else if (label.includes('linkedin')) trackLinkedinClick();
-      else if (label.includes('email')) trackContactClick('email');
-      else trackExternalLink(s.href, s.label);
-    };
-    return {
-      link: s.href,
-      text: s.label,
-      handle: s.handle,
-      onSelect,
-    };
-  });
+  const { t } = useTranslation();
 
   return (
-    <section
-      id="contact"
-      ref={ref}
-      className={`mt-28 transition-all duration-700 ${
-        visible ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
-      }`}
-    >
-      <SectionHeading
-        eyebrow={t('contactEyebrow')}
-        title={t('contactTitle')}
-        accent={t('contactAccent')}
-        accentWords={tArray('contactAccentWords')}
-      />
+    <section id="contact" className="section">
+      <SectionHeading title={t('contactTitle')} />
 
-      <p className="max-w-xl font-body text-lg italic leading-relaxed text-on-surface-variant">
+      <p className="max-w-[60ch] font-body text-lg leading-relaxed text-on-surface-variant">
         {t('contactDesc')}
       </p>
+      <a href={links.email} onClick={() => trackContactClick('email')} className="btn mt-6">
+        {personal.email}
+      </a>
 
-      {/* Primary CTA */}
-      <div className="mt-8">
-        <Magnetic strength={0.12}>
-          <a
-            href={links.email}
-            onClick={() => trackContactClick('email')}
-            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-primary-container px-7 py-3.5 font-label text-xs font-bold uppercase tracking-label text-on-primary shadow-[0_10px_28px_rgb(var(--primary)/0.22)] transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgb(var(--primary)/0.32)] active:scale-[0.97]"
-          >
-            {personal.email}
-          </a>
-        </Magnetic>
-      </div>
-
-      {/* Social rows using interactive FlowingMenu */}
-      <div className="mt-12 overflow-hidden rounded-3xl border border-outline-variant/35 bg-surface-container-low/30" style={{ height: '260px', position: 'relative' }}>
-        <FlowingMenu
-          items={flowingItems}
-          textColor="#dee2f5"
-          bgColor="transparent"
-          marqueeBgColor="rgb(var(--primary))"
-          marqueeTextColor="#0e1320"
-          borderColor="rgba(222, 226, 245, 0.12)"
-          speed={12}
-        />
-      </div>
+      <ul className="mt-12 divide-y divide-outline-variant/50 border-y border-outline-variant/50">
+        {socials
+          .filter((s) => s.href !== links.email) // the button above covers it
+          .map((s) => (
+            <li key={s.label}>
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackSocial(s.label, s.href)}
+                className="group flex items-center gap-4 py-4 font-label text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <span className="font-semibold text-on-surface group-hover:text-primary">{s.label}</span>
+                <span className="ml-auto truncate text-outline">{s.handle}</span>
+                <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-outline group-hover:text-primary" />
+              </a>
+            </li>
+          ))}
+      </ul>
     </section>
   );
 };

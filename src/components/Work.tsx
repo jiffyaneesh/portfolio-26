@@ -1,52 +1,63 @@
+import { useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
-import { links } from '@/data/content';
-import SectionHeading from './SectionHeading';
-import MagicBento from './MagicBento';
+import { links, projects } from '@/data/content';
 import { useTranslation } from '@/context/TranslationContext';
 import { trackGithubClick } from '@/lib/analytics';
+import ProjectModal from './ProjectModal';
+import SectionHeading from './SectionHeading';
 
-/**
- * Work — the project feed, rendered as an interactive MagicBento grid.
- * Cards carry per-project preview, tags, and links, with cursor-driven
- * spotlight / border-glow / particle effects themed to the mint accent.
- */
+/** Work: a plain grid of projects. Details and links open in the modal. */
 const Work = () => {
-  const { t, tArray } = useTranslation();
+  const { t } = useTranslation();
+  // Which project the modal is showing; null = closed.
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section id="work" className="mt-28">
-      <SectionHeading
-        eyebrow={t('workEyebrow')}
-        title={t('workTitle')}
-        accent={t('workAccent')}
-        accentWords={tArray('workAccentWords')}
-      />
+    <section id="work" className="section">
+      <SectionHeading title={t('workTitle')} />
 
-      <MagicBento
-        textAutoHide
-        enableStars
-        enableSpotlight
-        enableBorderGlow
-        enableMagnetism
-        clickEffect
-        spotlightRadius={320}
-        particleCount={10}
-        glowColor="var(--primary)"
-      />
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {projects.map((project, i) => (
+          <li key={project.title}>
+            <button
+              type="button"
+              onClick={() => setOpenIndex(i)}
+              className="surface group flex h-full w-full flex-col overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <img
+                src={project.image}
+                alt=""
+                loading="lazy"
+                className="aspect-[16/10] w-full object-cover object-left-top"
+              />
+              <span className="flex flex-1 flex-col gap-1 p-5">
+                <span className="font-headline text-lg font-semibold text-on-surface group-hover:text-primary">
+                  {project.title}
+                </span>
+                <span className="font-label text-sm text-outline">{project.tags.slice(0, 3).join(', ')}</span>
+              </span>
+            </button>
+          </li>
+        ))}
+      </ul>
 
       <a
         href={links.githubRepos}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackGithubClick('work_more')}
-        className="group mt-10 inline-flex items-center gap-1.5 font-label text-[11px] font-bold uppercase tracking-label text-primary"
+        className="text-link mt-8"
       >
         {t('moreGithub')}
-        <ArrowUpRight
-          size={14}
-          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-        />
+        <ArrowUpRight size={15} aria-hidden="true" />
       </a>
+
+      <ProjectModal
+        isOpen={openIndex !== null}
+        index={openIndex ?? 0}
+        onClose={() => setOpenIndex(null)}
+        onIndexChange={setOpenIndex}
+      />
     </section>
   );
 };

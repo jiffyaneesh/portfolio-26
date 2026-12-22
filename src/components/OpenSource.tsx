@@ -9,109 +9,120 @@ import MergeRail from './MergeRail';
 import SectionHeading from './SectionHeading';
 
 /**
- * One pull request: what it fixed on the left, the bug itself on the right.
- * The scene starts broken; dragging the commit into `main` repairs it.
+ * The bug one pull request fixed. It starts broken; dragging the commit into
+ * `main` repairs it. Mount with a `key` per PR so each one starts unmerged.
  */
-const Contribution = ({ item }: { item: OpenSourceContribution }) => {
+const Stage = ({ item, visible }: { item: OpenSourceContribution; visible: boolean }) => {
   const { t } = useTranslation();
-  const { ref, visible } = useReveal<HTMLElement>();
-  const stageRef = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [merged, setMerged] = useState(false);
 
   /** `--m` (0 = bug, 1 = fixed) is inherited by both the scene and the rail. */
   const handleProgress = useCallback((progress: number) => {
-    stageRef.current?.style.setProperty('--m', String(progress));
+    ref.current?.style.setProperty('--m', String(progress));
   }, []);
 
   return (
-    <article ref={ref} className="grid gap-8 lg:grid-cols-[5fr_6fr] lg:items-center lg:gap-12">
-      <div>
-        <p className="break-words font-mono text-[13px] text-outline">
-          {item.repo} #{item.number}
-        </p>
-        <h3 className="mt-3 text-balance font-headline text-2xl font-bold leading-tight tracking-tight text-on-surface">
-          {item.title}
-        </h3>
-        <p className="mt-3 font-body text-[15px] leading-[1.7] text-on-surface-variant">{item.summary}</p>
-
-        <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-body text-sm text-outline">
-          <span>
-            {t('ossMerged')} {item.date}
-          </span>
-          <span>{item.language}</span>
-          <span className="tabular-nums">
-            <span className="text-emerald-400">+{item.additions}</span>{' '}
-            <span className="text-rose-400">-{item.deletions}</span>
-          </span>
-        </p>
-
-        <a
-          href={item.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`${t('ossViewPr')}: ${item.repo} #${item.number}`}
-          onClick={() => trackExternalLink(item.url, `oss:${item.repo}#${item.number}`)}
-          className="mt-4 inline-flex items-center gap-1 rounded font-body text-sm font-semibold text-primary underline decoration-primary/30 underline-offset-4 transition-colors hover:decoration-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
-        >
-          {t('ossViewPr')}
-          <ArrowUpRight size={15} aria-hidden="true" />
-        </a>
+    <div ref={ref} className="min-w-0" style={{ ['--m' as string]: 0 }}>
+      <div aria-hidden="true" className="surface h-60 select-none overflow-hidden">
+        <BugScene scene={item.scene} />
       </div>
 
-      <div ref={stageRef} className="min-w-0" style={{ ['--m' as string]: 0 }}>
-        <div
-          aria-hidden="true"
-          className="h-60 select-none overflow-hidden rounded-3xl border border-outline-variant/40"
-        >
-          <BugScene scene={item.scene} />
-        </div>
+      {/* Text equivalent of the scene, announced when the switch flips */}
+      <p aria-live="polite" className="mt-4 min-h-10 font-label text-sm leading-5 text-on-surface-variant">
+        {merged ? item.after : item.before}
+      </p>
 
-        {/* Text equivalent of the scene, announced when the switch flips */}
-        <p aria-live="polite" className="mt-3 min-h-10 px-1 font-body text-sm leading-5 text-on-surface-variant">
-          {merged ? item.after : item.before}
-        </p>
-
-        <MergeRail
-          branch={item.branch}
-          merged={merged}
-          onMergedChange={setMerged}
-          onProgress={handleProgress}
-          visible={visible}
-          label={`${t('ossDragToMerge')}: ${item.repo} #${item.number}`}
-          mergeLabel={t('ossDragToMerge')}
-          undoLabel={t('ossUndoMerge')}
-        />
-      </div>
-    </article>
+      <MergeRail
+        branch={item.branch}
+        merged={merged}
+        onMergedChange={setMerged}
+        onProgress={handleProgress}
+        visible={visible}
+        label={`${t('ossDragToMerge')}: ${item.repo} #${item.number}`}
+        mergeLabel={t('ossDragToMerge')}
+        undoLabel={t('ossUndoMerge')}
+      />
+    </div>
   );
 };
 
 /**
- * OpenSource - merged upstream pull requests, each shown as the bug it fixed.
- * Visitors merge the fix themselves and watch the behaviour change.
+ * OpenSource: every merged pull request in one fixed-height list, with a single
+ * stage beside it for the selected one. The list scrolls once it outgrows the
+ * stage, so the section stays the same height however many PRs are added.
  */
 const OpenSource = () => {
-  const { t, tArray } = useTranslation();
+  const { t } = useTranslation();
+  const { ref, visible } = useReveal<HTMLElement>();
+  const [selected, setSelected] = useState(0);
+  const current = openSourceContributions[selected];
 
-  if (!openSourceContributions.length) return null;
+  if (!current) return null;
 
   return (
-    <section id="open-source" className="mt-28 scroll-mt-28">
-      <SectionHeading
-        eyebrow={t('ossEyebrow')}
-        title={t('ossTitle')}
-        accent={t('ossAccent')}
-        accentWords={tArray('ossAccentWords')}
-      />
-
-      <p className="-mt-4 mb-12 max-w-2xl font-body text-base italic leading-relaxed text-on-surface-variant">
+    <section id="open-source" ref={ref} className="section">
+      <SectionHeading title={t('ossTitle')} />
+      <p className="-mt-3 mb-8 max-w-[60ch] font-body text-lg leading-relaxed text-on-surface-variant">
         {t('ossSubtitle')}
       </p>
 
-      <div className="flex flex-col gap-20">
-        {openSourceContributions.map((item) => (
-          <Contribution key={`${item.repo}#${item.number}`} item={item} />
-        ))}
+      <div className="grid gap-8 lg:grid-cols-[5fr_6fr] lg:gap-10">
+        <ul className="max-h-[26rem] self-start divide-y divide-outline-variant/50 overflow-y-auto border-y border-outline-variant/50 [scrollbar-width:thin]">
+          {openSourceContributions.map((item, i) => {
+            const open = i === selected;
+            return (
+              <li key={item.url} className="py-4 pr-3">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  onClick={() => setSelected(i)}
+                  className="group block w-full rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                >
+                  <span
+                    className={`block font-headline text-base font-semibold leading-snug group-hover:text-primary ${
+                      open ? 'text-primary' : 'text-on-surface'
+                    }`}
+                  >
+                    {item.title}
+                  </span>
+                  <span className="mt-1 flex justify-between gap-3 font-label text-sm text-outline">
+                    <span className="truncate">
+                      {item.repo} #{item.number}
+                    </span>
+                    <span className="shrink-0">{item.date}</span>
+                  </span>
+                </button>
+
+                {open && (
+                  <div className="mt-3 font-label text-sm">
+                    <p className="font-body text-[15px] leading-[1.7] text-on-surface-variant">{item.summary}</p>
+                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-outline">
+                      <span>{item.language}</span>
+                      <span className="tabular-nums">
+                        <span className="text-added">+{item.additions}</span>{' '}
+                        <span className="text-removed">-{item.deletions}</span>
+                      </span>
+                      <a
+                        href={item.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`${t('ossViewPr')}: ${item.repo} #${item.number}`}
+                        onClick={() => trackExternalLink(item.url, `oss:${item.repo}#${item.number}`)}
+                        className="text-link ml-auto"
+                      >
+                        {t('ossViewPr')}
+                        <ArrowUpRight size={15} aria-hidden="true" />
+                      </a>
+                    </div>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <Stage key={current.url} item={current} visible={visible} />
       </div>
     </section>
   );

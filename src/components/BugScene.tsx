@@ -1,6 +1,6 @@
 import { AppWindow, Globe, Minus, Square, X } from 'lucide-react';
 import { SiZedindustries } from 'react-icons/si';
-import type { OpenSourceContribution } from '@/data/content';
+import type { OpenSourceContribution, Patch } from '@/data/content';
 
 /*
  * Small recreations of the bug each pull request fixed.
@@ -23,7 +23,7 @@ const FADE_IN = { opacity: 'calc(var(--m) * 2 - 1)' };
  * app, so they showed a generic icon and were grouped under "Other".
  */
 const NotificationScene = () => (
-  <div className="flex h-full flex-col font-headline bg-[radial-gradient(120%_120%_at_85%_0%,#34507a,#1b2740_55%,#111827)]">
+  <div className="flex h-full flex-col font-sans bg-[radial-gradient(120%_120%_at_85%_0%,#34507a,#1b2740_55%,#111827)]">
     <div className="flex h-7 shrink-0 items-center justify-center bg-black/45 text-xs font-semibold text-white/90">
       20:30
     </div>
@@ -79,7 +79,7 @@ const HeadlessScene = () => (
 
     {/* The uninvited window: sinks and shrinks away as the fix lands */}
     <div
-      className="absolute bottom-4 right-4 flex h-[62%] w-[74%] flex-col overflow-hidden rounded-xl bg-[#e9ebf0] font-headline text-[#3a3f4b] shadow-floating"
+      className="absolute bottom-4 right-4 flex h-[62%] w-[74%] flex-col overflow-hidden rounded-xl bg-[#e9ebf0] font-sans text-[#3a3f4b] shadow-floating"
       style={{
         opacity: 'calc((1 - var(--m)) * 1.6)',
         transform: 'translateY(calc(var(--m) * 40%)) scale(calc(1 - var(--m) * 0.25))',
@@ -97,16 +97,54 @@ const HeadlessScene = () => (
   </div>
 );
 
-/** Scene lookup, keyed by the `scene` field in the contribution data. */
-const SCENES: Record<OpenSourceContribution['scene'], () => JSX.Element> = {
+/**
+ * Default scene: the lines that mattered in the diff. Merging strikes out the
+ * old ones and brings in the new. Needs nothing but data, so a new pull request
+ * never needs its own drawing.
+ */
+const PatchScene = ({ file, removed, added }: Patch) => (
+  <div className="flex h-full flex-col bg-[#0b0d12] font-mono text-[12px] leading-6 text-white/85 sm:text-[13px]">
+    <p className="shrink-0 truncate border-b border-white/10 px-5 py-2.5 text-white/55">{file}</p>
+    <div className="my-auto overflow-hidden px-5 py-3">
+      {removed.map((line, i) => (
+        <p key={i} className="flex gap-3" style={{ opacity: 'calc(1 - var(--m) * 0.6)' }}>
+          <span className="text-[#ff8f9c]">-</span>
+          {/* The strike is a background line that grows across the text */}
+          <span
+            className="truncate whitespace-pre"
+            style={{
+              background: 'linear-gradient(#ff8f9c, #ff8f9c) 0 55% / calc(var(--m) * 100%) 1px no-repeat',
+            }}
+          >
+            {line}
+          </span>
+        </p>
+      ))}
+      {added.map((line, i) => (
+        <p
+          key={i}
+          className="flex gap-3"
+          style={{ opacity: 'var(--m)', transform: 'translateX(calc((1 - var(--m)) * 24px))' }}
+        >
+          <span className="text-[#6ee7b7]">+</span>
+          <span className="truncate whitespace-pre text-[#d6ffec]">{line}</span>
+        </p>
+      ))}
+    </div>
+  </div>
+);
+
+/** Hand-drawn scenes, by the name used in the contribution data. */
+const DRAWN = {
   notification: NotificationScene,
   headless: HeadlessScene,
 };
 
-/** BugScene - renders the recreation that belongs to a contribution. */
+/** BugScene: a drawn scene when the PR names one, otherwise its patch. */
 const BugScene = ({ scene }: { scene: OpenSourceContribution['scene'] }) => {
-  const Scene = SCENES[scene];
-  return <Scene />;
+  if (typeof scene === 'object') return <PatchScene {...scene} />;
+  const Drawn = DRAWN[scene];
+  return <Drawn />;
 };
 
 export default BugScene;

@@ -1,103 +1,32 @@
-import { useState, useEffect, useRef } from 'react';
+import { useTheme } from '@/lib/themes';
 
 /**
- * Reusable text-scrambling component.
- * Decrypts text using binary/ASCII noise characters when hovered.
- * Supports cycling through a list of alternative words on successive hovers.
+ * Section heading: one plain line. Themes decorate it through `.section-title`.
+ *
+ * Persona 5 cuts the title into ransom-note letters, which needs an element per
+ * letter. The split copy is hidden from assistive tech, which reads the title
+ * from `aria-label` instead of spelling it out.
  */
-export const ScrambleText = ({ text, cycleWords }: { text: string; cycleWords?: string[] }) => {
-  const [displayText, setDisplayText] = useState(text);
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const intervalRef = useRef<number | null>(null);
+const SectionHeading = ({ title }: { title: string }) => {
+  const ransom = useTheme().id === 'p5r';
 
-  useEffect(() => {
-    setDisplayText(text);
-    setCurrentIndex(0);
-  }, [text]);
-
-  const startScramble = () => {
-    if (intervalRef.current) clearInterval(intervalRef.current);
-
-    let targetText = text;
-    if (cycleWords && cycleWords.length > 0) {
-      const nextIdx = (currentIndex + 1) % cycleWords.length;
-      setCurrentIndex(nextIdx);
-      targetText = cycleWords[nextIdx];
-    }
-
-    let iteration = 0;
-    const maxIterations = targetText.length;
-    const chars = '01$#_[]{}<>/\\+*!%@&';
-
-    intervalRef.current = window.setInterval(() => {
-      setDisplayText(() =>
-        targetText
-          .split('')
-          .map((char, index) => {
-            if (char === ' ') return ' ';
-            if (index < iteration) {
-              return targetText[index];
-            }
-            return chars[Math.floor(Math.random() * chars.length)];
-          })
-          .join('')
-      );
-
-      if (iteration >= maxIterations) {
-        if (intervalRef.current) clearInterval(intervalRef.current);
-      }
-      iteration += 1 / 3;
-    }, 25);
-  };
-
-  const resetScramble = () => {
-    if (!cycleWords || cycleWords.length === 0) {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-      setDisplayText(text);
-    }
-  };
-
-  useEffect(() => {
-    return () => {
-      if (intervalRef.current) clearInterval(intervalRef.current);
-    };
-  }, []);
+  if (!ransom) return <h2 className="section-title">{title}</h2>;
 
   return (
-    <span
-      onMouseEnter={startScramble}
-      onMouseLeave={resetScramble}
-      className="inline-block cursor-default"
-    >
-      {displayText}
-    </span>
+    <h2 className="section-title" aria-label={title}>
+      <span aria-hidden="true" className="flex flex-wrap gap-x-3 gap-y-2">
+        {title.split(' ').map((word, i) => (
+          <span key={i}>
+            {[...word].map((letter, j) => (
+              <span key={j} className="ransom">
+                {letter}
+              </span>
+            ))}
+          </span>
+        ))}
+      </span>
+    </h2>
   );
 };
-
-type Props = {
-  eyebrow: string;
-  title: string;
-  accent?: string;
-  accentWords?: string[];
-};
-
-/**
- * Reusable section heading — a green eyebrow label above a bold serif-framed
- * title, per the Stdout house style. Keeps every section visually consistent.
- * Incorporates text scramble microinteractions on hover of headings.
- */
-const SectionHeading = ({ eyebrow, title, accent, accentWords }: Props) => (
-  <div className="mb-10 select-none">
-    <p className="eyebrow mb-3">{eyebrow}</p>
-    <h2 className="font-headline text-3xl font-extrabold tracking-tight text-on-surface sm:text-4xl">
-      <ScrambleText text={title} />{' '}
-      {accent && (
-        <span className="text-primary">
-          <ScrambleText text={accent} cycleWords={accentWords} />
-        </span>
-      )}
-    </h2>
-  </div>
-);
 
 export default SectionHeading;
