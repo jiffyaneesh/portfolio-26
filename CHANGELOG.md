@@ -4,7 +4,13 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+### Added
+- **Open Source contributions section** (`src/components/OpenSource.tsx`, `src/data/content.ts`, `src/data/translations.ts`, wired in `src/App.tsx` and `src/components/Header.tsx`): added an upstream open source showcase with curvy spotlight cards, merged status pills, language badges, diff stats, and animated double-arrow PR links. Seeded with merged PRs `zed-industries/gpui#867` and `browser-use/browser-use#5475`.
+- **Animated ResumeCapsule CTA** (`src/components/ResumeCapsule.tsx`, `src/components/Hero.tsx`): removed the Hero Work button and replaced the plain resume text link with a curvy, pointer-lit glass capsule featuring a spring-tilting document emblem, rolling vertical label reveal (`Aneesh_2026.pdf`), and double-arrow glide.
+
 ### Changed
+- **Curvier, smoother UI pass** (`tailwind.config.ts`, `src/index.css`, `Header.tsx`, `MagicBento.css`, `LeetCodeProfile.tsx`, `ChessProfile.tsx`, `GitHubContributions.tsx`, `About.tsx`, `Experience.tsx`, `Stack.tsx`, `Contact.tsx`): upgraded `rounded-soft` from `0.25rem` to `1rem`, added `ease-smooth` and `ease-spring` timing curves, morphed the header into a floating pill on scroll, rounded cards to `rounded-3xl`, switched Stack neural-net nodes to full capsule pills, and made selection/glow accents theme-aware via `var(--primary)`.
+- **Em dash cleanup** (`src/data/content.ts`, `src/data/translations.ts`, `About.tsx`, `Terminal.tsx`, `TerminalFX.tsx`, `DarkHour.tsx`, `NothingApps.tsx`): removed user-visible em dashes across all localized portfolio copy and overlays.
 - **Auto-discovered gallery images** (`src/lib/gallery.ts`, `src/components/GalleryOverlay.tsx`, `src/os/fs.ts`, `src/components/computer/windows/WinPhotos.tsx`, `src/components/computer/mac/MacPhotos.tsx`) — replaced hardcoded `1.webp`–`5.webp` imports with a shared Vite `import.meta.glob` loader (natural numeric sort) so any image dropped into `src/assets/image/gallery/` is automatically picked up without code changes. Added `6.webp` and fixed `GalleryOverlay`'s 3D cylinder wrap math for 6+ images (cards more than 2 steps away now hide behind the cylinder instead of overlapping the active card).
 - **Chess puzzles → 10 mate-in-1s** (`src/lib/chessPuzzles.ts`) — expanded from 3 to 10 (ladder, queen back-rank, Arabian, scholar's, kill box, bishop & rook, corridor + originals). All solutions verified via `chessEngine` checkmate.
 
