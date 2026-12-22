@@ -127,6 +127,57 @@ export const projects: Project[] = [
   },
 ];
 
+/* -------------------------------------------------------------- open source */
+
+export type OpenSourceContribution = {
+  repo: string;
+  number: number;
+  title: string;
+  summary: string;
+  url: string;
+  language: string;
+  status: 'merged' | 'open';
+  date: string;
+  additions: number;
+  deletions: number;
+  filesChanged: number;
+};
+
+/**
+ * Merged upstream pull requests to open source projects.
+ * Ordered newest first so recent work surfaces at the top.
+ */
+export const openSourceContributions: OpenSourceContribution[] = [
+  {
+    repo: 'zed-industries/gpui',
+    number: 867,
+    title: 'Set desktop-entry hint on Linux system notifications',
+    summary:
+      'Stored the app identifier in LinuxCommon and attached notify_rust::Hint::DesktopEntry so XDG notification daemons resolve the app icon and grouping from its .desktop file, backed by unit tests.',
+    url: 'https://github.com/zed-industries/gpui/pull/867',
+    language: 'Rust',
+    status: 'merged',
+    date: 'Dec 2026',
+    additions: 71,
+    deletions: 18,
+    filesChanged: 3,
+  },
+  {
+    repo: 'browser-use/browser-use',
+    number: 5475,
+    title: 'Honor BROWSER_USE_HEADLESS in BrowserProfile',
+    summary:
+      'Wired BrowserLaunchArgs.headless to parse BROWSER_USE_HEADLESS via default_factory while preserving display-detection fallback, explicit overrides, and parametrized pytest coverage.',
+    url: 'https://github.com/browser-use/browser-use/pull/5475',
+    language: 'Python',
+    status: 'merged',
+    date: 'Aug 2026',
+    additions: 114,
+    deletions: 110,
+    filesChanged: 2,
+  },
+];
+
 /* -------------------------------------------------------------- experience */
 
 /**
