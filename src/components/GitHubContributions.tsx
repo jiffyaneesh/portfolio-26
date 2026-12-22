@@ -185,7 +185,7 @@ const GitHubContributions = () => {
           href={links.github}
           target="_blank"
           rel="noopener noreferrer"
-          className="block overflow-x-auto rounded-soft w-full border border-outline-variant/30 bg-surface-container-low/10 p-4"
+          className="block overflow-x-auto rounded-3xl w-full border border-outline-variant/30 bg-surface-container-low/25 p-5 transition-all duration-300 ease-smooth hover:border-primary/35"
           style={{ cursor: 'pointer', textDecoration: 'none' }}
         >
           <div className="w-full min-w-[720px]">
@@ -212,7 +212,7 @@ const GitHubContributions = () => {
                       key={day.date}
                       onMouseEnter={(e) => onEnter(day, e)}
                       onMouseLeave={onLeave}
-                      className="w-full aspect-square rounded-[1px] sm:rounded-[2px]"
+                      className="w-full aspect-square rounded-[3px] sm:rounded-[3px]"
                       style={{
                         backgroundColor: LEVEL_COLOR[day.level] ?? LEVEL_COLOR[0],
                         // Subtle glow on the most-active cells
@@ -278,7 +278,7 @@ const GitHubContributions = () => {
         >
           {/* Card */}
           <div
-            className="relative rounded border border-white/10 px-3 py-2 shadow-floating"
+            className="relative rounded-xl border border-white/10 px-3 py-2 shadow-floating"
             style={{ backgroundColor: TOOLTIP_BG, minWidth: 140 }}
           >
             {/* Count — prominent */}

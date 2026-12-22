@@ -94,7 +94,7 @@ export default function LeetCodeProfile() {
       href={`https://leetcode.com/u/${data.username}/`}
       target="_blank"
       rel="noopener noreferrer"
-      className="group block w-full h-full select-none rounded-xl border border-[#2A2A2A] bg-[#1E1E1E] shadow-floating overflow-hidden transition-colors duration-300 hover:border-[#FFA116]/40"
+      className="group block w-full h-full select-none rounded-3xl border border-[#2A2A2A] bg-[#1E1E1E] shadow-floating overflow-hidden transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:border-[#FFA116]/45"
       style={{ fontFamily: code, minHeight: '186px' }}
     >
       {/* title bar */}

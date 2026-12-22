@@ -319,11 +319,11 @@ export default function Stack() {
         const rx = n.x - n.width / 2;
         const ry = n.y - n.height / 2;
 
-        // Draw pill boundary
+        // Draw pill boundary (full capsule radius for curvy look)
         ctx.beginPath();
         // Custom roundRect support fallback
         if (ctx.roundRect) {
-          ctx.roundRect(rx, ry, n.width, n.height, 6);
+          ctx.roundRect(rx, ry, n.width, n.height, n.height / 2);
         } else {
           ctx.rect(rx, ry, n.width, n.height);
         }
@@ -498,10 +498,10 @@ export default function Stack() {
         {t('stackDesc')}
       </p>
 
-      {/* Canvas container with relative sizing */}
+      {/* Canvas container with curvy glass framing */}
       <div
         ref={containerRef}
-        className="w-full relative overflow-hidden"
+        className="relative w-full overflow-hidden rounded-3xl border border-outline-variant/35 bg-surface-container-low/30"
         style={{ height: '540px' }}
       >
         <canvas
@@ -510,7 +510,7 @@ export default function Stack() {
         />
 
         {/* Floating tooltip/details block */}
-        <div className="absolute bottom-4 left-4 pointer-events-none bg-surface-container-high/90 border border-outline-variant/30 rounded p-4 font-mono text-[10px] text-outline shadow-floating max-w-xs transition-opacity duration-300">
+        <div className="pointer-events-none absolute bottom-4 left-4 max-w-xs rounded-2xl border border-outline-variant/35 bg-surface-container-high/85 p-4 font-mono text-[10px] text-outline shadow-floating backdrop-blur-md transition-opacity duration-300">
           <p className="text-white font-bold mb-1.5 uppercase tracking-wider">&gt; {t('networkStatus')}</p>
           <p>{t('chargeFlow')}: <span className="text-primary font-bold">{t('active')}</span></p>
           <p>{t('connectivity')}: <span className="text-blue-300">{t('denseGrouping')}</span></p>

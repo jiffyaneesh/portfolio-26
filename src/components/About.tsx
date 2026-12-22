@@ -134,14 +134,14 @@ const About = () => {
         </p>
       </div>
 
-      {/* Signature quote — replaces the old value pills */}
-      <figure className="relative mt-10 overflow-hidden rounded-2xl border border-primary/20 bg-primary/[0.06] p-6 pl-14 shadow-floating">
+      {/* Signature quote - curvy glass-tinted pullquote */}
+      <figure className="relative mt-10 overflow-hidden rounded-3xl border border-primary/20 bg-primary/[0.06] p-7 pl-14 shadow-floating transition-all duration-300 ease-smooth hover:border-primary/35">
         {/* Accent bar on the left edge */}
-        <span className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-primary to-primary-container" />
+        <span className="absolute inset-y-4 left-3 w-1 rounded-full bg-gradient-to-b from-primary to-primary-container" />
         {/* Oversized decorative quote glyph */}
         <Quote
           size={28}
-          className="absolute left-5 top-5 text-primary/50"
+          className="absolute left-6 top-6 text-primary/50"
           fill="currentColor"
         />
         <blockquote className="font-body text-lg italic leading-relaxed text-on-surface sm:text-xl">

@@ -72,7 +72,7 @@ function RatingReadout({
           {label}
         </span>
       </div>
-      <div className="rounded-[3px] bg-[#141310] px-2 py-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]">
+      <div className="rounded-lg bg-[#141310] px-2.5 py-1 shadow-[inset_0_1px_2px_rgba(0,0,0,0.6)]">
         <span
           className="font-mono text-base font-bold tabular-nums tracking-wide text-[#8FCB53]"
           style={{ textShadow: '0 0 6px rgba(143,203,83,0.55)' }}
@@ -138,7 +138,7 @@ export default function ChessProfile() {
 
   return (
     <>
-      <div className="relative flex items-center gap-5 overflow-hidden rounded-soft border border-[#81b64c]/20 bg-[#211F1C] px-5 py-4 transition-all duration-300 hover:border-[#81b64c]/40">
+      <div className="relative flex items-center gap-5 overflow-hidden rounded-3xl border border-[#81b64c]/20 bg-[#211F1C] px-5 py-4 transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:border-[#81b64c]/45">
         {/* Profile + three clock readouts */}
         <div className="relative z-10 min-w-0 flex-1">
           <a
@@ -176,13 +176,13 @@ export default function ChessProfile() {
           </div>
 
           <div
-            className="relative grid grid-cols-8 grid-rows-8 overflow-hidden rounded border border-[#454340] shadow-floating transition-all duration-300 group-hover/puzzle:border-[#81b64c] group-hover/puzzle:shadow-[0_0_0_2px_rgba(129,182,76,0.35)]"
+            className="relative grid grid-cols-8 grid-rows-8 overflow-hidden rounded-xl border border-[#454340] shadow-floating transition-all duration-300 ease-smooth group-hover/puzzle:border-[#81b64c] group-hover/puzzle:shadow-[0_0_0_2px_rgba(129,182,76,0.35)]"
             style={{ width: '148px', height: '148px' }}
           >
             {boardCells}
 
             <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover/puzzle:bg-black/45 group-hover/puzzle:opacity-100">
-              <span className="rounded bg-[#81b64c] px-2.5 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
+              <span className="rounded-full bg-[#81b64c] px-3 py-1 text-[9px] font-bold uppercase tracking-wide text-white">
                 {t('chessSolve')}
               </span>
             </div>

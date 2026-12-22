@@ -51,12 +51,12 @@ const Experience = () => {
       />
 
       <article
-        className={`relative transition-all duration-700 ${
+        className={`relative overflow-hidden rounded-3xl border border-outline-variant/35 bg-surface-container-low/65 p-6 backdrop-blur-md transition-all duration-700 ease-smooth hover:border-primary/35 sm:p-9 ${
           visible ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
         }`}
       >
-        {/* Top meta rail — period · location · live */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-y border-outline-variant/40 py-4">
+        {/* Top meta rail - period · location · live */}
+        <div className="inline-flex flex-wrap items-center gap-x-3.5 gap-y-2 rounded-full border border-outline-variant/40 bg-background/50 px-4 py-2">
           <span className="font-mono text-xs uppercase tracking-label text-on-surface-variant">
             {exp.period}
           </span>

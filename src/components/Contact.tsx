@@ -62,7 +62,7 @@ const Contact = () => {
           <a
             href={links.email}
             onClick={() => trackContactClick('email')}
-            className="inline-flex items-center gap-2 rounded-soft bg-gradient-to-br from-primary to-primary-container px-6 py-3 font-label text-xs font-bold uppercase tracking-label text-on-primary transition-transform duration-300 hover:scale-[0.98]"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-primary-container px-7 py-3.5 font-label text-xs font-bold uppercase tracking-label text-on-primary shadow-[0_10px_28px_rgb(var(--primary)/0.22)] transition-all duration-300 ease-smooth hover:-translate-y-0.5 hover:shadow-[0_14px_34px_rgb(var(--primary)/0.32)] active:scale-[0.97]"
           >
             {personal.email}
           </a>
@@ -70,12 +70,12 @@ const Contact = () => {
       </div>
 
       {/* Social rows using interactive FlowingMenu */}
-      <div className="mt-12 border-y border-outline-variant/40 overflow-hidden" style={{ height: '260px', position: 'relative' }}>
+      <div className="mt-12 overflow-hidden rounded-3xl border border-outline-variant/35 bg-surface-container-low/30" style={{ height: '260px', position: 'relative' }}>
         <FlowingMenu
           items={flowingItems}
           textColor="#dee2f5"
           bgColor="transparent"
-          marqueeBgColor="#55ddad"
+          marqueeBgColor="rgb(var(--primary))"
           marqueeTextColor="#0e1320"
           borderColor="rgba(222, 226, 245, 0.12)"
           speed={12}
