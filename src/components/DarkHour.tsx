@@ -140,7 +140,7 @@ export default function DarkHour({ onDismiss }: Props) {
         <p className="dh-title-clock">00:00</p>
         <h2 className="dh-title-main">The Dark Hour has come.</h2>
         <p className="dh-title-sub">Memento mori. Time stands still.</p>
-        <p className="dh-title-hint">— click anywhere or press Esc to return —</p>
+        <p className="dh-title-hint">click anywhere or press Esc to return</p>
       </div>
 
       {/* Ambient-phase HUD: a small persistent marker + explicit exit. This is

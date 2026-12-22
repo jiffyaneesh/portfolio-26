@@ -57,13 +57,13 @@ const EASTER_EGGS = [
   { cmd: 'cmatrix', desc: 'Green digital rain. Press any key to wake up.' },
   { cmd: 'hack / nmap', desc: 'Fake “I’m in” hacking sequence.' },
   { cmd: 'fortune', desc: 'A rotating dev quip.' },
-  { cmd: 'coffee / brew', desc: 'HTTP 418 — I’m a teapot.' },
+  { cmd: 'coffee / brew', desc: 'HTTP 418: I’m a teapot.' },
   { cmd: 'darkhour', desc: 'Summon the hidden Persona 3 Dark Hour takeover.' },
   { cmd: 'persona 5', desc: 'Switch to the P5R theme (try any theme id).' },
   { cmd: 'sudo hire aneesh', desc: 'Confetti + jump to contact. Good call.' },
   { cmd: 'sudo make me a sandwich', desc: 'The xkcd #149 classic. 🥪' },
   { cmd: 'sudo rm -rf /', desc: 'Delete the “filesystem”. Consequences apply.' },
-  { cmd: ':(){ :|:& };:', desc: 'Fork bomb — floods, freezes, recovers.' },
+  { cmd: ':(){ :|:& };:', desc: 'Fork bomb: floods, freezes, recovers.' },
   { cmd: 'neofetch', desc: 'System info card with ASCII sigil.' },
 ];
 
@@ -77,7 +77,7 @@ const FORTUNES = [
   'Weeks of coding can save you hours of planning.',
   'A user interface is like a joke. If you have to explain it, it’s not that good.',
   'The best error message is the one that never shows up.',
-  'Premature optimization is the root of all evil — but so is a 4s page load.',
+  'Premature optimization is the root of all evil, but so is a 4s page load.',
   'Rust because I want crazy fast performance. Python because I want Jarvis.',
 ];
 
@@ -402,7 +402,7 @@ export default function Terminal({ onNavigate }: Props) {
       output = (
         <div className="font-mono text-sm text-on-surface-variant space-y-1">
           <p className="text-white font-bold">{personal.name}</p>
-          <p>{personal.role} — {personal.location}</p>
+          <p>{personal.role} · {personal.location}</p>
           <p className="text-outline/70">Not just a username. A whole vibe.</p>
         </div>
       );
@@ -430,12 +430,12 @@ export default function Terminal({ onNavigate }: Props) {
     } else if (mainCommand === 'pwd') {
       output = <span className="text-white">/home/aneesh/portfolio</span>;
     } else if (mainCommand === 'uname') {
-      output = <span className="text-white">PortfolioOS 2.0.0 x86_64 — powered by curiosity ☕</span>;
+      output = <span className="text-white">PortfolioOS 2.0.0 x86_64 · powered by curiosity ☕</span>;
     } else if (mainCommand === 'man') {
       output = arg ? (
         <div className="font-mono text-sm text-on-surface-variant space-y-1">
           <p className="text-white font-bold">{arg.toUpperCase()}(1)</p>
-          <p>No real man page here — try <span className="text-primary">help</span> for what actually works.</p>
+          <p>No real man page here, try <span className="text-primary">help</span> for what actually works.</p>
         </div>
       ) : (
         <span className="text-red-400">What manual page do you want?</span>
@@ -528,7 +528,7 @@ export default function Terminal({ onNavigate }: Props) {
     applyTheme(theme);
     return (
       <div className="font-mono text-sm space-y-1">
-        <p style={{ color: theme.accent }} className="font-bold">🃏 {pick.arcana} — Persona {key} awakened.</p>
+        <p style={{ color: theme.accent }} className="font-bold">🃏 {pick.arcana} · Persona {key} awakened.</p>
         <p className="text-on-surface-variant italic">“{pick.line}”</p>
         <p className="text-outline/60 text-xs">Theme locked to {theme.label}.</p>
       </div>
@@ -578,7 +578,7 @@ export default function Terminal({ onNavigate }: Props) {
       <p>[+] 443/tcp open https</p>
       <p>Injecting payload <span className="text-white">0xDEADBEEF</span> … bypassing firewall …</p>
       <p>Cracking WPA2 handshake … <span className="text-white">98%</span> … <span className="text-white">100%</span></p>
-      <p className="text-primary font-bold">ACCESS GRANTED — just kidding. This is a portfolio 😄</p>
+      <p className="text-primary font-bold">ACCESS GRANTED, just kidding. This is a portfolio 😄</p>
     </div>
   );
 

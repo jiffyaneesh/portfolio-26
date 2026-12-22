@@ -145,7 +145,7 @@ export default function TerminalFX({ effect, onDone }: Props) {
           </span>
         ))}
       </div>
-      <p className="fx-forkbomb-msg">nice try 😏 &nbsp;— process table recovered.</p>
+      <p className="fx-forkbomb-msg">nice try 😏 · process table recovered.</p>
     </div>
   );
 }

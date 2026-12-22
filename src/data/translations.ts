@@ -26,7 +26,7 @@ export const translations = {
     offline: 'Offline',
     paused: 'Paused',
     by: 'by',
-    heroGreeting: "Hi, I'm Aneesh — I build ",
+    heroGreeting: "Hi, I'm Aneesh. I build ",
     heroAccent: 'thoughtful software.',
 
     // About Section
@@ -88,7 +88,7 @@ export const translations = {
     chessNext: 'New puzzle',
     chessHint: 'Hint',
     chessCheck: 'Check!',
-    chessNotMate: 'Not mate — try again',
+    chessNotMate: 'Not mate, try again',
     chessFindMate: 'White to move · mate in 1',
     chessSolve: 'Solve',
     viewGallery: 'View Gallery',
@@ -176,7 +176,7 @@ export const translations = {
     chessNext: '次の問題',
     chessHint: 'ヒント',
     chessCheck: '王手！',
-    chessNotMate: '詰みではない — もう一度',
+    chessNotMate: '詰みではない、もう一度',
     chessFindMate: '白番 · 一手詰',
     chessSolve: '解く',
     viewGallery: 'ギャラリーを見る',
@@ -202,7 +202,7 @@ export const translations = {
     offline: 'Desconectado',
     paused: 'Pausado',
     by: 'de',
-    heroGreeting: 'Hola, soy Aneesh — creo ',
+    heroGreeting: 'Hola, soy Aneesh. Creo ',
     heroAccent: 'software reflexivo.',
 
     // About Section
@@ -264,7 +264,7 @@ export const translations = {
     chessNext: 'Nuevo puzzle',
     chessHint: 'Pista',
     chessCheck: '¡Jaque!',
-    chessNotMate: 'No es mate — inténtalo de nuevo',
+    chessNotMate: 'No es mate, inténtalo de nuevo',
     chessFindMate: 'Juegan blancas · mate en 1',
     chessSolve: 'Resolver',
     viewGallery: 'Ver galería',
@@ -290,7 +290,7 @@ export const translations = {
     offline: 'Offline',
     paused: 'Pausiert',
     by: 'von',
-    heroGreeting: 'Hallo, ich bin Aneesh — ich baue ',
+    heroGreeting: 'Hallo, ich bin Aneesh. Ich baue ',
     heroAccent: 'durchdachte Software.',
 
     // About Section
@@ -352,7 +352,7 @@ export const translations = {
     chessNext: 'Neues Rätsel',
     chessHint: 'Tipp',
     chessCheck: 'Schach!',
-    chessNotMate: 'Kein Matt — versuch es erneut',
+    chessNotMate: 'Kein Matt, versuch es erneut',
     chessFindMate: 'Weiß am Zug · Matt in 1',
     chessSolve: 'Lösen',
     viewGallery: 'Galerie ansehen',
@@ -378,7 +378,7 @@ export const translations = {
     offline: '离线',
     paused: '已暂停',
     by: '歌手:',
-    heroGreeting: '你好，我是 Aneesh — 我构建 ',
+    heroGreeting: '你好，我是 Aneesh，我构建 ',
     heroAccent: '用心设计的软件。',
 
     // About Section
@@ -440,7 +440,7 @@ export const translations = {
     chessNext: '下一题',
     chessHint: '提示',
     chessCheck: '将军！',
-    chessNotMate: '未将死 — 再试一次',
+    chessNotMate: '未将死，再试一次',
     chessFindMate: '白方走 · 一步杀',
     chessSolve: '解题',
     viewGallery: '查看相册',

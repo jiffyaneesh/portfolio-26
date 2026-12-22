@@ -156,15 +156,15 @@ export const experiences: Experience[] = [
   {
     company: 'Resiliencesoft',
     role: 'Software Development Engineer',
-    period: 'Feb 2025 — Present',
+    period: 'Feb 2025 - Present',
     location: 'Remote · India',
     current: true,
     description:
-      'Architecting fault-tolerant, cloud-native systems at scale — shipping event-driven microservices, driving observability-first design, and turning ambiguous specs into resilient, low-latency infrastructure that just refuses to fall over.',
+      'Architecting fault-tolerant, cloud-native systems at scale: shipping event-driven microservices, driving observability-first design, and turning ambiguous specs into resilient, low-latency infrastructure that just refuses to fall over.',
     scene: null,
     mark: ResiliencesoftMark,
     sceneHint:
-      'Wide desk still (~16:10 webp). Monitors / terminal glow / office corner — muted so type above stays readable.',
+      'Wide desk still (~16:10 webp). Monitors / terminal glow / office corner, muted so type above stays readable.',
     markHint:
       'Resiliencesoft wordmark or glyph. Prefer transparent PNG/SVG (black-backed webp shows a plate).',
   },

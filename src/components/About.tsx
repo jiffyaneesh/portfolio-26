@@ -19,9 +19,9 @@ type BioTooltip = { word: string; tip: string };
  */
 const TOOLTIPS: Record<Language, BioTooltip[]> = {
   en: [
-    { word: 'Jarvis', tip: "Iron Man's AI assistant — my someday personal-automation dream." },
+    { word: 'Jarvis', tip: "Iron Man's AI assistant, my someday personal-automation dream." },
     { word: 'Rust', tip: 'Systems language with zero-cost abstractions and no garbage collector.' },
-    { word: 'RAG systems', tip: 'Retrieval-Augmented Generation — LLMs grounded in your own data.' },
+    { word: 'RAG systems', tip: 'Retrieval-Augmented Generation: LLMs grounded in your own data.' },
     { word: 'manhwas', tip: 'Korean comics, usually read top-to-bottom in full colour.' },
   ],
   ja: [
@@ -37,13 +37,13 @@ const TOOLTIPS: Record<Language, BioTooltip[]> = {
     { word: 'manhwas', tip: 'Cómics coreanos, normalmente a todo color y de lectura vertical.' },
   ],
   de: [
-    { word: 'Jarvis', tip: 'Iron Mans KI-Assistent — mein irgendwann-mal Automatisierungstraum.' },
+    { word: 'Jarvis', tip: 'Iron Mans KI-Assistent, mein irgendwann-mal Automatisierungstraum.' },
     { word: 'Rust', tip: 'Systemsprache mit kostenfreien Abstraktionen und ohne Garbage Collector.' },
     { word: 'RAG-Systeme', tip: 'Retrieval-Augmented Generation: LLMs, die auf deinen eigenen Daten fußen.' },
     { word: 'Manhwas', tip: 'Koreanische Comics, meist in Farbe und vertikal zu lesen.' },
   ],
   zh: [
-    { word: 'Jarvis', tip: '钢铁侠的 AI 助手 —— 我总有一天要做出来的个人自动化梦想。' },
+    { word: 'Jarvis', tip: '钢铁侠的 AI 助手，我总有一天要做出来的个人自动化梦想。' },
     { word: 'Rust', tip: '拥有零成本抽象、且没有垃圾回收器的系统级编程语言。' },
     { word: 'RAG 系统', tip: '检索增强生成：让大模型基于你自己的数据来回答。' },
     { word: '韩漫', tip: '韩国漫画，通常是全彩、竖向滑动阅读。' },

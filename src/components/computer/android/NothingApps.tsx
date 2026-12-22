@@ -92,7 +92,7 @@ export function NothingAppExperience() {
             <div style={{ fontSize: '12px', color: '#999999', marginTop: '2px' }}>{exp.company}</div>
             <div style={{ display: 'flex', gap: '8px', marginTop: '4px' }}>
               <span style={{ color: '#FF3030', fontFamily: "'Space Mono', monospace", fontSize: '11px' }}>{exp.period}</span>
-              <span style={{ color: '#555555', fontSize: '11px' }}>— {exp.location}</span>
+              <span style={{ color: '#555555', fontSize: '11px' }}>· {exp.location}</span>
             </div>
             <div style={{ fontSize: '12px', color: '#999999', lineHeight: 1.6, marginTop: '8px' }}>
               {exp.description}
