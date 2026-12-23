@@ -8,6 +8,7 @@ import Experience from '@/components/Experience';
 import Stack from '@/components/Stack';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import HorizonDivider from '@/components/HorizonDivider';
 import Preloader from '@/components/Preloader';
 import EasterEgg from '@/components/EasterEgg';
 import Terminal from '@/components/Terminal';
@@ -166,11 +167,17 @@ const App = () => {
 
         <main className="relative z-10 mx-auto w-[90%] max-w-5xl pb-4 pt-24 lg:w-[60%]">
           <Hero />
+          <HorizonDivider time="20:30" phase="Dusk" stage="dusk" />
           <About />
+          <HorizonDivider time="22:45" phase="First stars" stage="stars" />
           <Work />
+          <HorizonDivider time="00:00" phase="Midnight" stage="midnight" />
           <OpenSource />
+          <HorizonDivider time="02:15" phase="Deep night" stage="deep" />
           <Experience />
+          <HorizonDivider time="04:00" phase="Before dawn" stage="predawn" />
           <Stack />
+          <HorizonDivider time="05:30" phase="First light" stage="dawn" />
           <Contact />
           <Footer />
         </main>

@@ -457,18 +457,18 @@ const useMobileDetection = () => {
 /* --------------------------------------------------------------- card */
 
 /**
- * Inner content of a project card — deliberately minimal so it reads cleanly
- * over the preview image: title and a few tags. Full
- * description and links live in the modal opened on click.
+ * Inner content of a project card: full-bleed preview image in its own top
+ * frame, with title and tags below on the solid card surface so text never
+ * clashes with busy screenshots. Full description and links live in the modal.
  */
 const CardBody = ({ project }: { project: Project }) => (
   <>
-    <img src={project.image} alt="" loading="lazy" className="magic-bento-card__image" />
-    <div className="magic-bento-card__scrim" />
+    <div className="magic-bento-card__media">
+      <img src={project.image} alt="" loading="lazy" className="magic-bento-card__image" />
+    </div>
 
     <div className="magic-bento-card__content">
       <h3 className="magic-bento-card__title">{project.title}</h3>
-
       <p className="magic-bento-card__tags">{project.tags.slice(0, 3).join(', ')}</p>
     </div>
   </>

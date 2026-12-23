@@ -137,6 +137,64 @@
   background: rgb(var(--surface-low) / 0.86);
 }
 
+/* Horizon-line dividers marking the time of night between sections */
+[data-theme='dark'] .horizon-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 5.5rem;
+  user-select: none;
+}
+
+[data-theme='dark'] .horizon-divider + .section {
+  margin-top: 2.75rem;
+}
+
+.horizon-divider__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgb(var(--outline-variant) / 0.65) 28%,
+    rgb(var(--outline-variant) / 0.65) 72%,
+    transparent
+  );
+}
+
+.horizon-divider__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: Manrope, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(var(--outline));
+  white-space: nowrap;
+}
+
+.horizon-divider__mark {
+  display: inline-flex;
+  align-items: center;
+  color: rgb(var(--primary) / 0.85);
+}
+
+.horizon-divider--midnight .horizon-divider__mark,
+.horizon-divider--deep .horizon-divider__mark {
+  color: rgb(var(--on-surface-variant) / 0.8);
+}
+
+.horizon-divider__time {
+  font-variant-numeric: tabular-nums;
+  color: rgb(var(--on-surface-variant));
+}
+
+.horizon-divider__sep {
+  opacity: 0.45;
+}
+
 /* ===================================================== Persona 3 Reload */
 /* Deep water under a huge moon: cool, slanted, quiet. */
 

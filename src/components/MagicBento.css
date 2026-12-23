@@ -13,12 +13,11 @@
 .magic-bento-card {
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
+  justify-content: flex-start;
   position: relative;
-  min-height: 224px;
   width: 100%;
   max-width: 100%;
-  padding: 1.4rem;
+  padding: 0;
   overflow: hidden;
   cursor: pointer;
   transition:
@@ -37,61 +36,60 @@
   border-color: rgb(var(--primary) / 0.35);
 }
 
-/* Preview image sits behind the content, dimmed and gently zooming on hover */
+/* Top media frame keeps screenshots cleanly separated from the card copy */
+.magic-bento-card__media {
+  position: relative;
+  width: 100%;
+  height: 156px;
+  overflow: hidden;
+  background: rgb(var(--surface-high));
+  border-bottom: 1px solid rgb(var(--outline-variant) / 0.45);
+  flex-shrink: 0;
+}
+
 .magic-bento-card__image {
-  position: absolute;
-  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: left top;
-  opacity: 0.6;
+  opacity: 0.94;
   transition:
     transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 0;
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .magic-bento-card:hover .magic-bento-card__image {
-  transform: scale(1.05);
-  opacity: 0.85;
-}
-
-/* Bottom-up scrim keeps text legible over any image */
-.magic-bento-card__scrim {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgb(var(--bg) / 0.96) 0%,
-    rgb(var(--bg) / 0.8) 40%,
-    rgb(var(--bg) / 0) 100%
-  );
-  z-index: 0;
+  transform: scale(1.04);
+  opacity: 1;
 }
 
 .magic-bento-card__content {
   display: flex;
   position: relative;
   flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+  padding: 1rem 1.2rem 1.15rem;
   color: rgb(var(--on-surface));
-  margin-top: 0.75rem;
   z-index: 2;
 }
 
 .magic-bento-card__title {
   font-family: var(--font-headline), Manrope, sans-serif;
   font-weight: 700;
-  font-size: 1.35rem;
+  font-size: 1.15rem;
+  line-height: 1.25;
   letter-spacing: -0.01em;
-  margin: 0 0 0.35rem;
+  margin: 0;
   color: rgb(var(--on-surface));
 }
 
 /* Tag row */
 .magic-bento-card__tags {
-  font: 500 14px/1.4 Manrope, sans-serif;
+  font: 500 13px/1.4 Manrope, sans-serif;
   color: rgb(var(--on-surface-variant));
+  margin: 0;
 }
 
 /* ---------------------------------------------------------------- layout */
