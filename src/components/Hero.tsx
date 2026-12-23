@@ -62,8 +62,8 @@ const Hero = () => {
         className="relative w-full"
         style={{ paddingBottom: OVERLAP }}
       >
-        {/* Landscape banner */}
-        <div className="relative h-44 w-full overflow-hidden rounded-card sm:h-56">
+        {/* Landscape banner. Dark hides it: there the same picture is the page's sky */}
+        <div className="hero-banner relative h-44 w-full overflow-hidden rounded-card sm:h-56">
           <img
             src={Landscape}
             alt="Banner"

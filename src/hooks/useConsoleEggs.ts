@@ -24,7 +24,7 @@ type Options = {
 export function useConsoleEggs({ onMatrix, onKonami, onDarkHour }: Options = {}) {
   useEffect(() => {
     /* -------- 1. console banner + hire() global -------- */
-    const brand = 'color:#55ddad;font-size:14px;font-weight:bold';
+    const brand = 'color:#ffb296;font-size:14px;font-weight:bold';
     const dim = 'color:#8b93a7;font-size:12px';
     // eslint-disable-next-line no-console
     console.log(

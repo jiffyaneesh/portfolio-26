@@ -33,17 +33,18 @@
   [data-theme='light'] .always-dark,
   [data-theme='p4g'] .always-dark {
     color-scheme: dark;
-    --bg: 14 19 32;
-    --surface-low: 22 27 41;
-    --surface: 26 31 45;
-    --surface-high: 37 42 56;
-    --surface-highest: 47 52 67;
-    --on-surface: 222 226 245;
-    --on-surface-variant: 187 202 193;
-    --outline: 134 148 140;
-    --outline-variant: 61 74 67;
-    --primary: 85 221 173;
-    --on-primary: 0 40 27;
+    /* Sampled from banner.jpg: its violet dusk, with the horizon glow as accent */
+    --bg: 13 13 36;
+    --surface-low: 24 22 56;
+    --surface: 30 28 68;
+    --surface-high: 42 39 88;
+    --surface-highest: 54 50 106;
+    --on-surface: 241 237 252;
+    --on-surface-variant: 206 199 230;
+    --outline: 166 157 200;
+    --outline-variant: 78 71 128;
+    --primary: 255 178 150;
+    --on-primary: 52 18 30;
     --added: 52 211 153;
     --removed: 251 113 133;
   }

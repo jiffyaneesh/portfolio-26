@@ -59,7 +59,7 @@ export default function ChessProfile() {
         <span
           key={`${col}-${row}`}
           className="relative flex items-center justify-center"
-          style={{ backgroundColor: isDark ? '#769656' : '#eeeed2' }}
+          style={{ backgroundColor: isDark ? 'var(--board-dark, #769656)' : 'var(--board-light, #eeeed2)' }}
         >
           {piece && (
             <span

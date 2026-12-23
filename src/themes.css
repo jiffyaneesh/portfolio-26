@@ -11,7 +11,8 @@
  *
  * Backdrop art must never sit behind text. The content column is the middle 60%
  * of the page (see <main> in App.tsx), so art keeps to the outer 19vw on each
- * side and is dropped below 1024px, where there are no gutters.
+ * side and is dropped below 1024px, where there are no gutters. Dark is the one
+ * exception: its sky fills the page, so it stays dim wherever there is text.
  */
 
 /* -------------------------------------------------------------- defaults */
@@ -71,6 +72,69 @@
 @keyframes wipe-slash {
   from { clip-path: polygon(0 0, 0 0, -12% 34%, -4% 40%, -24% 70%, -30% 100%, 0 100%); }
   to { clip-path: polygon(0 0, 150% 0, 128% 34%, 138% 40%, 116% 70%, 110% 100%, 0 100%); }
+}
+
+/* ================================================================= Dark */
+/* One night, top to bottom: the banner's dusk, a starry middle, then dawn over
+   the hills at the footer. The sky is as tall as the page, so scrolling is what
+   moves time along and no script is needed. */
+
+[data-theme='dark'] {
+  --board-dark: #7a69b8;
+  --board-light: #e6def6;
+}
+
+[data-theme='dark'] .theme-backdrop {
+  position: absolute;
+  background:
+    url('./assets/image/hills.svg') 50% 100% / 100% 200px no-repeat,
+    radial-gradient(46vw 230px at 24% calc(100% - 140px), rgb(255 206 150 / 0.85), transparent),
+    linear-gradient(
+      #1c1748,
+      #17143f 900px,
+      #0b0c24 40%,
+      #0b0c24 60%,
+      #14113a calc(100% - 1500px),
+      #2a1a4c calc(100% - 900px),
+      #4b2759 calc(100% - 500px),
+      #a14d70 calc(100% - 290px),
+      #ee9c80 calc(100% - 160px)
+    );
+}
+/* The banner picture, edge to edge, dissolving into the night below it. */
+[data-theme='dark'] .theme-backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(400px, 38vw, 720px);
+  background:
+    /* dark under the header and the intro, clear between them */
+    linear-gradient(rgb(20 14 56 / 0.82), rgb(20 14 56 / 0.76) 60px, rgb(20 14 56 / 0.15) 190px, rgb(20 14 56 / 0.15) 40%, rgb(20 14 56 / 0.7) 80%),
+    url('./assets/image/banner.jpg') 12% 0 / cover;
+  mask-image: linear-gradient(#000 45%, transparent);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent);
+}
+/* Stars: bright in the gutters, faint behind the text column. */
+[data-theme='dark'] .theme-backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 420px 0 520px;
+  background: url('./assets/image/stars.svg');
+  mask-image:
+    linear-gradient(transparent, #000 500px, #000 calc(100% - 500px), transparent),
+    linear-gradient(90deg, #000 12%, rgb(0 0 0 / 0.3) 22%, rgb(0 0 0 / 0.3) 78%, #000 88%);
+  mask-composite: intersect;
+}
+/* Keeps its space, so the avatar still sits on the horizon. */
+[data-theme='dark'] .hero-banner {
+  visibility: hidden;
+}
+/* Leaves open sky for the sunrise; the footer line itself stands on the hills. */
+[data-theme='dark'] footer {
+  margin-top: 15rem;
+}
+[data-theme='dark'] .surface {
+  background: rgb(var(--surface-low) / 0.86);
 }
 
 /* ===================================================== Persona 3 Reload */
@@ -295,7 +359,7 @@
 }
 
 @media (max-width: 1023px) {
-  [data-theme] .theme-backdrop::before,
+  [data-theme^='p'] .theme-backdrop::before,
   [data-theme='p5r'] .theme-backdrop::after {
     display: none;
   }

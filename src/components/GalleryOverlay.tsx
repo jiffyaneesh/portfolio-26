@@ -150,15 +150,15 @@ const GalleryOverlay = ({ isOpen, onClose }: GalleryOverlayProps) => {
         className="flex w-full max-w-5xl items-center justify-between cursor-default"
       >
         <div className="flex items-center gap-2">
-          <span className="h-2 w-2 rounded-full bg-[#55ddad] animate-pulse" />
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[#55ddad]">
+          <span className="h-2 w-2 rounded-full bg-primary animate-pulse" />
+          <span className="font-mono text-[10px] uppercase tracking-widest text-primary">
             Aneesh. Gallery
           </span>
         </div>
         
         <button
           onClick={onClose}
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-all hover:border-[#55ddad]/50 hover:bg-[#55ddad]/10 hover:text-[#55ddad] cursor-pointer"
+          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-white/70 transition-all hover:border-[#55ddad]/50 hover:bg-primary/10 hover:text-primary cursor-pointer"
           title="Close (Esc or click outside)"
         >
           <X size={18} />
@@ -176,7 +176,7 @@ const GalleryOverlay = ({ isOpen, onClose }: GalleryOverlayProps) => {
             e.stopPropagation();
             handlePrev();
           }}
-          className="absolute left-4 z-50 hidden sm:flex h-12 w-12 items-center justify-center rounded-full border border-white/5 bg-black/40 text-white/60 backdrop-blur-sm transition-all hover:border-[#55ddad]/30 hover:bg-[#55ddad]/10 hover:text-white cursor-pointer"
+          className="absolute left-4 z-50 hidden sm:flex h-12 w-12 items-center justify-center rounded-full border border-white/5 bg-black/40 text-white/60 backdrop-blur-sm transition-all hover:border-[#55ddad]/30 hover:bg-primary/10 hover:text-white cursor-pointer"
         >
           <ChevronLeft size={24} />
         </button>
@@ -291,7 +291,7 @@ const GalleryOverlay = ({ isOpen, onClose }: GalleryOverlayProps) => {
             e.stopPropagation();
             handleNext();
           }}
-          className="absolute right-4 z-50 hidden sm:flex h-12 w-12 items-center justify-center rounded-full border border-white/5 bg-black/40 text-white/60 backdrop-blur-sm transition-all hover:border-[#55ddad]/30 hover:bg-[#55ddad]/10 hover:text-white cursor-pointer"
+          className="absolute right-4 z-50 hidden sm:flex h-12 w-12 items-center justify-center rounded-full border border-white/5 bg-black/40 text-white/60 backdrop-blur-sm transition-all hover:border-[#55ddad]/30 hover:bg-primary/10 hover:text-white cursor-pointer"
         >
           <ChevronRight size={24} />
         </button>
@@ -315,7 +315,7 @@ const GalleryOverlay = ({ isOpen, onClose }: GalleryOverlayProps) => {
               onClick={() => setActiveIndex(idx)}
               className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                 idx === activeIndex
-                  ? 'bg-[#55ddad] w-6'
+                  ? 'bg-primary w-6'
                   : 'bg-white/10 w-1.5 hover:bg-white/30'
               }`}
             />

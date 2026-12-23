@@ -222,8 +222,8 @@ export default function ChessPuzzleModal({ open, onClose }: Props) {
                       backgroundColor: isSel
                         ? '#baca44'
                         : isDark
-                        ? '#769656'
-                        : '#eeeed2',
+                        ? 'var(--board-dark, #769656)'
+                        : 'var(--board-light, #eeeed2)',
                     }}
                   >
                     {piece && (

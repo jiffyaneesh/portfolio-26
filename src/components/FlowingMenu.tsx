@@ -194,13 +194,13 @@ function MenuItem({
         <span className="font-headline text-lg font-bold text-on-surface">
           {text}
         </span>
-        <span className="flex items-center gap-3">
-          <span className="font-label text-sm text-outline">
+        <span className="flex min-w-0 items-center gap-3">
+          <span className="truncate font-label text-sm text-outline">
             {handle}
           </span>
           <ArrowUpRight
             size={16}
-            className="text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+            className="shrink-0 text-primary transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
           />
         </span>
       </a>

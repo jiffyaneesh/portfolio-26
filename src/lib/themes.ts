@@ -22,7 +22,7 @@ export interface Theme {
 
 /** First entry is the default. */
 export const PALETTE: Theme[] = [
-  { id: 'dark', label: 'Dark', bg: '#0e1320', accent: '#55ddad' },
+  { id: 'dark', label: 'Dark', bg: '#0d0d24', accent: '#ffb296' },
   { id: 'light', label: 'Light', bg: '#f7f8fa', accent: '#ffffff' },
   { id: 'p3r', label: 'Persona 3 Reload', bg: '#050e26', accent: '#5cd6ff' },
   { id: 'p4g', label: 'Persona 4 Golden', bg: '#ffd91a', accent: '#ffd91a' },
