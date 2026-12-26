@@ -45,6 +45,11 @@ const GALLERY = GALLERY_IMAGES.map((img) => ({
     : img.filename,
 }));
 
+const gallerySrc = (name: string) =>
+  GALLERY_IMAGES.find((img) => img.name === name)?.src ??
+  GALLERY_IMAGES[0]?.src ??
+  '';
+
 /* ------------------------------------------------------------------ helpers */
 
 /** Format a byte count the way a file manager does. */
@@ -429,8 +434,8 @@ function buildTree(platform: Platform) {
       GALLERY.map((g) => b.image(gallery, g.filename, g.src)),
     ),
     b.folder(pictures, 'Screenshots', [
-      b.image(screenshots, 'Screenshot 2026-07-14 at 02.11.38.png', img2),
-      b.image(screenshots, 'Screenshot 2026-07-14 at 02.11.52.png', img4),
+      b.image(screenshots, 'Screenshot 2026-07-14 at 02.11.38.png', gallerySrc('2')),
+      b.image(screenshots, 'Screenshot 2026-07-14 at 02.11.52.png', gallerySrc('4')),
     ]),
   ]);
 
@@ -443,7 +448,7 @@ function buildTree(platform: Platform) {
       'Amount due: 0.00\nStatus: paid\nNote: renamed four times, still not final.',
       '2026-07-22 16:05',
     ),
-    b.image(downloads, 'wallpaper-4k.webp', img3, '2026-06-30 21:47'),
+    b.image(downloads, 'wallpaper-4k.webp', gallerySrc('3'), '2026-06-30 21:47'),
     b.doc(
       downloads,
       'totally-not-a-virus.txt',
@@ -481,7 +486,7 @@ function buildTree(platform: Platform) {
     b.exe(desktop, win ? 'Portfolio.lnk' : 'Portfolio.app', 'files', 2_100_000),
     b.doc(desktop, 'read-me-first.txt', README_FIRST, '2026-08-01 07:55'),
     b.doc(desktop, 'about.md', ABOUT_MD),
-    b.image(desktop, 'banff-peak.webp', img5),
+    b.image(desktop, 'banff-peak.webp', gallerySrc('5')),
     b.link(desktop, win ? 'GitHub.url' : 'GitHub.webloc', socials[0]?.href ?? personal.domain),
   ]);
 
