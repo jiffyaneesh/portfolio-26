@@ -6,7 +6,7 @@ import Traceon from '@/assets/image/traceon.png';
 import AiGenPreview from '@/assets/image/aigenpreview.png';
 import FolioPreview from '@/assets/image/folio.jpeg';
 import RepetoPreview from '@/assets/image/repeto.jpeg';
-import MyBasePreview from '@/assets/image/mybase.png';
+import TidyAiPreview from '@/assets/image/tidyai.png';
 import CryptoPreview from '@/assets/image/crypto.png';
 import ResiliencesoftMark from '@/assets/image/experience/resiliencesoft-mark.webp';
 // Scene kept on disk (`resiliencesoft-scene.png`) but unused — full-bleed
@@ -66,14 +66,14 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: 'RepoSage',
+    title: 'Folio',
     year: '2025',
     description:
-      'Event-driven AI system that analyzes GitHub repository events and detects engineering risks such as large commits and architectural drift. A serverless Fastify API on Vercel ingests webhooks in under 100ms and queues jobs to Redis via BullMQ, while distributed AI workers on Azure store runs in Postgres and power a Next.js dashboard.',
-    tags: ['Fastify', 'Next.js', 'Redis', 'BullMQ', 'Postgres', 'Azure', 'AI'],
-    github: 'https://github.com/jiffyaneesh/reposage',
-    live: 'https://reposage-web.vercel.app/',
-    image: Traceon,
+      'Browser-based PDF reader with note-taking built in, highly optimized, built with Svelte 5, SvelteKit, PDF.js, IndexedDB, can load 1000 pages without any lag or performance issue even on low end device.',
+    tags: ['Svelte 5', 'SvelteKit', 'PDF.js', 'IndexedDB', 'Vite'],
+    github: 'https://github.com/jiffyaneesh/folio',
+    live: 'https://folioapp.pages.dev/',
+    image: FolioPreview,
   },
   {
     title: 'AI-Gen',
@@ -86,14 +86,24 @@ export const projects: Project[] = [
     image: AiGenPreview,
   },
   {
-    title: 'Folio',
+    title: 'RepoSage',
     year: '2025',
     description:
-      'Browser-based PDF reader with note-taking built in, highly optimized, built with Svelte 5, SvelteKit, PDF.js, IndexedDB, can load 1000 pages without any lag or performance issue even on low end device.',
-    tags: ['Svelte 5', 'SvelteKit', 'PDF.js', 'IndexedDB', 'Vite'],
-    github: 'https://github.com/jiffyaneesh/folio',
-    live: 'https://folioapp.pages.dev/',
-    image: FolioPreview,
+      'Event-driven AI system that analyzes GitHub repository events and detects engineering risks such as large commits and architectural drift. A serverless Fastify API on Vercel ingests webhooks in under 100ms and queues jobs to Redis via BullMQ, while distributed AI workers on Azure store runs in Postgres and power a Next.js dashboard.',
+    tags: ['Fastify', 'Next.js', 'Redis', 'BullMQ', 'Postgres', 'Azure', 'AI'],
+    github: 'https://github.com/jiffyaneesh/reposage',
+    live: 'https://reposage-web.vercel.app/',
+    image: Traceon,
+  },
+  {
+    title: 'tidyai',
+    year: '2026',
+    description:
+      'BYOK AI study workspace pairing SSE streaming chat with a live BlockNote Postgres block-tree notebook that auto-updates via validated note-ops. Includes Web, Notes, and Practice modes backed by tsvector/pgvector retrieval, server-side FSRS spaced-repetition flashcards, and a client-side Web Crypto key vault.',
+    tags: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'pgvector', 'Docker'],
+    github: 'https://github.com/jiffyaneesh/tidyai',
+    live: 'https://tidyai.onrender.com',
+    image: TidyAiPreview,
   },
   {
     title: 'Repeto',
@@ -106,21 +116,11 @@ export const projects: Project[] = [
     image: RepetoPreview,
   },
   {
-    title: 'MyBase',
-    year: '2025',
-    description:
-      'An all-in-one personal dashboard that unifies task management, goal tracking, hydration logging, and expense tracking into a single clean workspace. Designed to replace a dozen scattered apps with one fast, focused home base.',
-    tags: ['React', 'TypeScript', 'Dashboard', 'Productivity'],
-    github: 'https://github.com/jiffyaneesh/mybase',
-    live: 'https://jiffyaneesh.github.io/mybase',
-    image: MyBasePreview,
-  },
-  {
     title: 'CryptoPulse',
-    year: '2025',
+    year: '2026',
     description:
-      'An advanced cryptocurrency screener with real-time prices, multi-timeframe market-cap change, sorting, currency conversion, and a watchlist. Built for traders who want to scan hundreds of assets at a glance.',
-    tags: ['React', 'CoinGecko API', 'Screener', 'Real-time'],
+      'Real-time streaming anomaly detection engine executing online ML inference (Half-Space Trees & Rolling Z-Score via River) on live crypto ticker streams. Built with FastAPI, asyncio queues, WebSockets, and aiosqlite WAL persistence, serving live anomaly alerts to a React dashboard.',
+    tags: ['FastAPI', 'Python', 'River', 'WebSockets', 'React', 'Docker', 'SQLite'],
     github: 'https://github.com/jiffyaneesh/cryptopulse',
     live: 'https://cryptopulse1.vercel.app/',
     image: CryptoPreview,

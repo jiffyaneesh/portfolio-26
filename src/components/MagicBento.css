@@ -106,7 +106,7 @@
 }
 
 /* Desktop bento: 4-col grid with two feature tiles spanning 2 columns.
-   Order: RepoSage, AI-Gen, [Folio wide], [Repeto wide], MyBase, CryptoPulse.
+   Order: Folio, AI-Gen, [RepoSage wide], [tidyai wide], Repeto, CryptoPulse.
    Starts at 1280px: below that a single column is too narrow for its title. */
 @media (min-width: 1280px) {
   .card-grid {

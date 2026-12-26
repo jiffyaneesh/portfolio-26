@@ -110,7 +110,7 @@
   background:
     /* dark under the header and the intro, clear between them */
     linear-gradient(rgb(20 14 56 / 0.82), rgb(20 14 56 / 0.76) 60px, rgb(20 14 56 / 0.15) 190px, rgb(20 14 56 / 0.15) 40%, rgb(20 14 56 / 0.7) 80%),
-    url('./assets/image/banner.jpg') 12% 0 / cover;
+    url('./assets/image/banner.jpg') 50% 0 / cover;
   mask-image: linear-gradient(#000 45%, transparent);
   -webkit-mask-image: linear-gradient(#000 45%, transparent);
 }
